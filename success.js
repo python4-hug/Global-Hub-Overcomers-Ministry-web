@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    let seconds = 5;
+    let seconds = 15;
 
     const countdown = document.getElementById("countdown");
 
