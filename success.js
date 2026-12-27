@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             countdown.textContent = "Taking you to the homepage...";
 
-            window.location.href = "index.html";
+            window.location.href = "homepage.html";
 
         }
 
