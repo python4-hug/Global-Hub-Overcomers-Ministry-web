@@ -1,0 +1,8402 @@
+/* =========================================================
+   GH DEVOTIONAL GUIDE
+   Global Hub Overcomers Ministries (GHOM)
+   FILE: style.css
+   PART 1: FOUNDATION, RESET, HEADER & NAVIGATION
+========================================================= */
+
+/* -------------------------
+   1. ROOT VARIABLES
+------------------------- */
+
+:root {
+    --primary: #173b70;
+    --primary-dark: #0c2347;
+    --primary-light: #2e5fa0;
+
+    --secondary: #d6a746;
+    --secondary-dark: #b8862b;
+    --secondary-light: #f5dfaa;
+
+    --accent: #e96b35;
+
+    --success: #22845a;
+    --success-light: #e5f6ed;
+
+    --danger: #c64242;
+    --warning: #f0b429;
+
+    --white: #ffffff;
+    --off-white: #f8faff;
+
+    --background: #f4f7fc;
+    --surface: #ffffff;
+
+    --text: #25334a;
+    --text-light: #68778d;
+    --heading: #102849;
+
+    --border: #e0e7f0;
+
+    --shadow-sm:
+        0 2px 8px rgba(20, 45, 80, 0.06);
+
+    --shadow-md:
+        0 8px 25px rgba(20, 45, 80, 0.09);
+
+    --shadow-lg:
+        0 18px 45px rgba(20, 45, 80, 0.13);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-xl: 30px;
+
+    --transition:
+        all 0.3s ease;
+
+    --container-width: 1200px;
+
+    --header-height: 82px;
+
+    --font-body: "Inter", sans-serif;
+    --font-heading: "Playfair Display", serif;
+}
+
+
+/* -------------------------
+   2. GLOBAL RESET
+------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--background);
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: var(--font-body);
+}
+
+button,
+input,
+textarea,
+select {
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button,
+input,
+textarea,
+select {
+    border-radius: var(--radius-sm);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--secondary-dark);
+}
+
+ul,
+ol {
+    padding-left: 1.5rem;
+}
+
+li {
+    margin-bottom: 0.45rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--heading);
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+}
+
+h2 {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+}
+
+h3 {
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+h4 {
+    font-size: 1.15rem;
+}
+
+::selection {
+    color: var(--white);
+    background: var(--primary);
+}
+
+
+/* -------------------------
+   3. ACCESSIBILITY
+------------------------- */
+
+:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+
+    z-index: 9999;
+
+    padding: 12px 18px;
+
+    color: var(--white);
+    background: var(--primary);
+
+    border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* -------------------------
+   4. WEBSITE WRAPPER
+------------------------- */
+
+.website-wrapper {
+    position: relative;
+    min-height: 100vh;
+    overflow: clip;
+}
+
+.container,
+.section-container {
+    width: min(
+        calc(100% - 40px),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+}
+
+section {
+    position: relative;
+    padding: 90px 0;
+}
+
+.section-heading {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: 16px;
+}
+
+.section-heading p {
+    color: var(--text-light);
+    font-size: 1.05rem;
+}
+
+.section-subtitle {
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    color: var(--secondary-dark);
+
+    font-size: 0.8rem;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-description {
+    max-width: 720px;
+    margin: 0 auto 35px;
+
+    color: var(--text-light);
+    text-align: center;
+}
+
+
+/* -------------------------
+   5. HEADER
+------------------------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+
+    width: 100%;
+    min-height: var(--header-height);
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border-bottom: 1px solid rgba(224, 231, 240, 0.8);
+
+    box-shadow: var(--shadow-sm);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    transition: var(--transition);
+}
+
+.header-container {
+    width: min(
+        calc(100% - 40px),
+        1320px
+    );
+
+    min-height: var(--header-height);
+
+    margin-inline: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+
+/* -------------------------
+   6. BRAND / LOGO
+------------------------- */
+
+.brand,
+.site-brand,
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.brand a,
+.site-brand a,
+.logo-container a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img,
+.site-brand img,
+.logo-container img,
+.header-logo {
+    width: 58px;
+    height: 58px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+}
+
+.brand-name,
+.site-name {
+    display: block;
+
+    color: var(--primary-dark);
+
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+.brand-tagline {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--text-light);
+
+    font-size: 0.68rem;
+    font-weight: 600;
+
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+
+/* -------------------------
+   7. DESKTOP NAVIGATION
+------------------------- */
+
+.main-navigation,
+.site-navigation,
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.main-navigation a,
+.site-navigation a,
+.nav-links a {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 10px 0;
+
+    color: var(--text);
+
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.main-navigation a::after,
+.site-navigation a::after,
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 2px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--secondary);
+
+    transition: width 0.3s ease;
+}
+
+.main-navigation a:hover,
+.site-navigation a:hover,
+.nav-links a:hover,
+.main-navigation a.active,
+.site-navigation a.active,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.main-navigation a:hover::after,
+.site-navigation a:hover::after,
+.nav-links a:hover::after,
+.main-navigation a.active::after,
+.site-navigation a.active::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* -------------------------
+   8. HEADER ACTIONS
+------------------------- */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+}
+
+.theme-toggle,
+.mobile-menu-toggle,
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--primary);
+
+    background: var(--off-white);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    transition: var(--transition);
+}
+
+.theme-toggle:hover,
+.mobile-menu-toggle:hover,
+.icon-button:hover {
+    color: var(--white);
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    transform: translateY(-2px);
+}
+
+.mobile-menu-toggle {
+    display: none;
+
+    font-size: 1.35rem;
+}
+
+
+/* -------------------------
+   9. HEADER RESPONSIVENESS
+------------------------- */
+
+@media (max-width: 1100px) {
+    .main-navigation,
+    .site-navigation,
+    .nav-links {
+        gap: 16px;
+    }
+
+    .main-navigation a,
+    .site-navigation a,
+    .nav-links a {
+        font-size: 0.82rem;
+    }
+
+    .header-container {
+        gap: 16px;
+    }
+
+    .brand img,
+    .site-brand img,
+    .logo-container img,
+    .header-logo {
+        width: 50px;
+        height: 50px;
+    }
+}
+/* =========================================================
+   PART 2: HERO, WELCOME, DEVOTIONAL, BIBLE VERSE & PRAYER
+========================================================= */
+
+
+/* -------------------------
+   10. HERO SECTION
+------------------------- */
+
+.hero-section {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 580px;
+
+    padding: 100px 0;
+
+    overflow: hidden;
+
+    color: var(--white);
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(214, 167, 70, 0.22),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #0c2347 0%,
+            #173b70 55%,
+            #24528b 100%
+        );
+}
+
+.hero-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    top: -180px;
+    left: -120px;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.hero-section::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -100px;
+    bottom: -150px;
+
+    border: 1px solid rgba(214, 167, 70, 0.3);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+
+    width: min(
+        calc(100% - 40px),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+
+    align-items: center;
+
+    gap: 60px;
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 25px;
+    padding: 9px 16px;
+
+    color: var(--secondary-light);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(245, 223, 170, 0.35);
+    border-radius: 50px;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.hero-badge::before {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    background: var(--secondary);
+    border-radius: 50%;
+}
+
+.hero-content h1,
+.hero-title {
+    margin-bottom: 24px;
+
+    color: var(--white);
+
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    line-height: 1.12;
+
+    letter-spacing: -1px;
+}
+
+.hero-content h1 span,
+.hero-title span {
+    color: var(--secondary-light);
+}
+
+.hero-description {
+    max-width: 580px;
+
+    margin-bottom: 32px;
+
+    color: rgba(255, 255, 255, 0.82);
+
+    font-size: 1.08rem;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+}
+
+.hero-buttons .btn {
+    min-width: 170px;
+}
+
+.hero-verse {
+    margin-top: 32px;
+    padding-left: 16px;
+
+    color: var(--secondary-light);
+
+    border-left: 3px solid var(--secondary);
+
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-style: italic;
+}
+
+
+/* -------------------------
+   11. HERO DECORATIVE CARD
+------------------------- */
+
+.hero-visual {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 420px;
+}
+
+.hero-card,
+.hero-bible-card {
+    position: relative;
+
+    width: min(100%, 370px);
+
+    padding: 35px 28px;
+
+    color: var(--text);
+
+    background: var(--white);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-xl);
+
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.22);
+
+    transform: rotate(2deg);
+
+    transition: var(--transition);
+}
+
+.hero-card:hover,
+.hero-bible-card:hover {
+    transform: rotate(0deg) translateY(-6px);
+}
+
+.hero-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    margin-bottom: 24px;
+
+    color: var(--primary);
+
+    background: #edf3ff;
+
+    border-radius: 20px;
+
+    font-size: 2rem;
+}
+
+.hero-card h3,
+.hero-bible-card h3 {
+    color: var(--primary-dark);
+
+    font-size: 1.7rem;
+}
+
+.hero-card p,
+.hero-bible-card p {
+    color: var(--text-light);
+}
+
+.hero-card-reference {
+    display: inline-block;
+
+    margin-top: 12px;
+
+    color: var(--secondary-dark);
+
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.hero-decoration {
+    position: absolute;
+
+    width: 85px;
+    height: 85px;
+
+    border-radius: 24px;
+
+    background: rgba(214, 167, 70, 0.18);
+
+    transform: rotate(25deg);
+
+    pointer-events: none;
+}
+
+.hero-decoration-one {
+    top: 30px;
+    right: 20px;
+}
+
+.hero-decoration-two {
+    bottom: 20px;
+    left: 10px;
+
+    width: 60px;
+    height: 60px;
+
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* -------------------------
+   12. BUTTON SYSTEM
+------------------------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 48px;
+
+    padding: 13px 24px;
+
+    border: 1px solid transparent;
+    border-radius: 50px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    line-height: 1.3;
+    text-align: center;
+
+    transition: var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    color: var(--white);
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    box-shadow: 0 6px 18px rgba(23, 59, 112, 0.2);
+}
+
+.btn-primary:hover {
+    color: var(--white);
+
+    background: var(--primary-dark);
+
+    border-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    color: var(--primary-dark);
+
+    background: var(--secondary);
+
+    border-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+    color: var(--primary-dark);
+
+    background: var(--secondary-light);
+
+    border-color: var(--secondary-light);
+}
+
+.btn-outline {
+    color: var(--primary);
+
+    background: transparent;
+
+    border-color: var(--primary);
+}
+
+.btn-outline:hover {
+    color: var(--white);
+
+    background: var(--primary);
+}
+
+.btn-white {
+    color: var(--primary);
+
+    background: var(--white);
+
+    border-color: var(--white);
+}
+
+.btn-white:hover {
+    color: var(--primary-dark);
+
+    background: var(--secondary-light);
+
+    border-color: var(--secondary-light);
+}
+
+.btn-danger {
+    color: var(--white);
+
+    background: var(--danger);
+
+    border-color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: #a92e2e;
+}
+
+.btn-sm {
+    min-height: 38px;
+
+    padding: 9px 16px;
+
+    font-size: 0.8rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+
+/* -------------------------
+   13. WELCOME / DATE SECTION
+------------------------- */
+
+.welcome-section {
+    padding: 35px 0;
+
+    background: var(--white);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.welcome-container {
+    width: min(
+        calc(100% - 40px),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+.welcome-content h2 {
+    margin-bottom: 8px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.welcome-content p {
+    color: var(--text-light);
+}
+
+.current-date,
+.devotional-date,
+.date-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    color: var(--primary);
+
+    background: #edf3ff;
+
+    border: 1px solid #dce7fa;
+    border-radius: 50px;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.current-date::before {
+    content: "📅";
+}
+
+
+/* -------------------------
+   14. DAILY DEVOTIONAL SECTION
+------------------------- */
+
+.daily-devotional-section {
+    padding: 90px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f4f7fc 0%,
+            #ffffff 100%
+        );
+}
+
+.devotional-container {
+    width: min(
+        calc(100% - 40px),
+        950px
+    );
+
+    margin-inline: auto;
+}
+
+.devotional-card {
+    position: relative;
+
+    overflow: hidden;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-md);
+}
+
+.devotional-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 7px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary),
+            var(--accent)
+        );
+}
+
+.devotional-header {
+    padding: 38px 40px 30px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.devotional-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.devotional-theme,
+.theme-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 13px;
+
+    color: var(--secondary-dark);
+
+    background: #fff7e5;
+
+    border: 1px solid #f4e3b9;
+    border-radius: 50px;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.devotional-header h2,
+.devotional-title {
+    margin-bottom: 16px;
+
+    color: var(--primary-dark);
+
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.devotional-reference {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--primary);
+
+    font-weight: 800;
+}
+
+.devotional-body {
+    padding: 35px 40px 40px;
+}
+
+.devotional-content {
+    color: var(--text);
+
+    font-size: 1rem;
+    line-height: 1.95;
+}
+
+.devotional-content h3 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+
+    color: var(--primary);
+}
+
+.devotional-content p {
+    margin-bottom: 20px;
+}
+
+.scripture-reading,
+.scripture-box {
+    position: relative;
+
+    margin: 25px 0;
+    padding: 25px 28px;
+
+    color: var(--primary-dark);
+
+    background: #edf3ff;
+
+    border-left: 4px solid var(--primary);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.scripture-reading::before {
+    content: "“";
+
+    position: absolute;
+
+    top: 0;
+    left: 10px;
+
+    color: rgba(23, 59, 112, 0.14);
+
+    font-size: 4rem;
+    line-height: 1;
+}
+
+.scripture-reference {
+    display: block;
+
+    margin-top: 12px;
+
+    color: var(--primary);
+
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-style: normal;
+    font-weight: 800;
+}
+
+.devotional-application,
+.application-list {
+    margin: 22px 0;
+
+    padding-left: 0;
+
+    list-style: none;
+}
+
+.devotional-application li,
+.application-list li {
+    position: relative;
+
+    margin-bottom: 13px;
+    padding-left: 32px;
+}
+
+.devotional-application li::before,
+.application-list li::before {
+    content: "✓";
+
+    position: absolute;
+
+    top: 1px;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    color: var(--success);
+
+    background: var(--success-light);
+
+    border-radius: 50%;
+
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+.reflection-questions {
+    margin: 20px 0;
+    padding: 24px 28px;
+
+    background: #fffaf0;
+
+    border: 1px solid #f1e4c8;
+    border-radius: var(--radius-md);
+}
+
+.reflection-questions h3 {
+    color: var(--secondary-dark);
+}
+
+.reflection-questions ol {
+    margin-top: 15px;
+}
+
+.reflection-questions li {
+    padding-left: 4px;
+    margin-bottom: 12px;
+}
+
+
+/* -------------------------
+   15. DEVOTIONAL PRAYER
+------------------------- */
+
+.devotional-prayer,
+.prayer-box {
+    margin-top: 30px;
+    padding: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #edf3ff,
+            #f8faff
+        );
+
+    border: 1px solid #dce7fa;
+    border-radius: var(--radius-lg);
+}
+
+.devotional-prayer h3,
+.prayer-box h3 {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--primary);
+}
+
+.devotional-prayer p,
+.prayer-box p {
+    color: var(--text);
+
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.prayer-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+/* -------------------------
+   16. DAILY DECLARATION
+------------------------- */
+
+.daily-declaration,
+.declaration-box {
+    margin-top: 28px;
+    padding: 25px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff7e5,
+            #fffdf7
+        );
+
+    border: 1px solid #f1dfb1;
+    border-radius: var(--radius-lg);
+}
+
+.daily-declaration h3,
+.declaration-box h3 {
+    color: var(--secondary-dark);
+}
+
+.daily-declaration p,
+.declaration-box p {
+    color: var(--primary-dark);
+
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+
+/* -------------------------
+   17. DEVOTIONAL ACTIONS
+------------------------- */
+
+.devotional-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 35px;
+    padding-top: 28px;
+
+    border-top: 1px solid var(--border);
+}
+
+.devotional-actions .btn {
+    flex: 1 1 150px;
+}
+
+.devotional-status,
+.status-message {
+    display: block;
+
+    margin-top: 15px;
+
+    color: var(--text-light);
+
+    font-size: 0.85rem;
+}
+
+.devotional-status.success,
+.status-message.success {
+    color: var(--success);
+}
+
+.devotional-status.error,
+.status-message.error {
+    color: var(--danger);
+}
+
+
+/* -------------------------
+   18. PREVIOUS / NEXT DEVOTIONAL
+------------------------- */
+
+.devotional-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.devotional-navigation button {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px 18px;
+
+    color: var(--primary);
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.devotional-navigation button:hover {
+    color: var(--white);
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+}
+
+
+/* -------------------------
+   19. BIBLE VERSE SECTION
+------------------------- */
+
+.bible-verse-section {
+    padding: 90px 0;
+
+    color: var(--white);
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(214, 167, 70, 0.17),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #0c2347,
+            #173b70
+        );
+}
+
+.bible-verse-section h2,
+.bible-verse-section h3 {
+    color: var(--white);
+}
+
+.bible-verse-section .section-subtitle {
+    color: var(--secondary-light);
+}
+
+.bible-verse-section .section-heading p {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.bible-verse-card {
+    position: relative;
+
+    width: min(
+        calc(100% - 40px),
+        850px
+    );
+
+    margin-inline: auto;
+    padding: 55px 45px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-lg);
+}
+
+.bible-verse-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+
+    margin: 0 auto 25px;
+
+    color: var(--primary-dark);
+
+    background: var(--secondary);
+
+    border-radius: 50%;
+
+    font-size: 1.8rem;
+}
+
+.bible-verse-text,
+#dailyBibleVerse {
+    margin-bottom: 25px;
+
+    color: var(--white);
+
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.bible-verse-reference,
+#dailyBibleReference {
+    display: block;
+
+    margin-bottom: 28px;
+
+    color: var(--secondary-light);
+
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.bible-verse-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+
+/* -------------------------
+   20. DAILY PRAYER SECTION
+------------------------- */
+
+.daily-prayer-section {
+    padding: 90px 0;
+
+    background: var(--white);
+}
+
+.daily-prayer-container {
+    width: min(
+        calc(100% - 40px),
+        1000px
+    );
+
+    margin-inline: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+
+    align-items: start;
+
+    gap: 45px;
+}
+
+.daily-prayer-content h2 {
+    margin-bottom: 20px;
+}
+
+.daily-prayer-content > p {
+    color: var(--text-light);
+}
+
+.daily-prayer-card {
+    padding: 32px;
+
+    background: var(--off-white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.daily-prayer-card h3 {
+    margin-bottom: 18px;
+
+    color: var(--primary);
+}
+
+.daily-prayer-text,
+#dailyPrayer {
+    color: var(--text);
+
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.prayer-guide {
+    margin-top: 30px;
+}
+
+.prayer-guide-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.prayer-guide-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    color: var(--primary);
+
+    background: #edf3ff;
+
+    border-radius: 12px;
+
+    font-size: 1.2rem;
+}
+
+.prayer-guide-item h4 {
+    margin-bottom: 5px;
+
+    color: var(--primary-dark);
+
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+}
+
+.prayer-guide-item p {
+    margin: 0;
+
+    color: var(--text-light);
+
+    font-size: 0.88rem;
+}
+
+
+/* -------------------------
+   21. COPY / SHARE BUTTONS
+------------------------- */
+
+.copy-button,
+.share-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 10px 17px;
+
+    color: var(--primary);
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.copy-button:hover,
+.share-button:hover {
+    color: var(--white);
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+}
+
+
+/* -------------------------
+   22. HERO AND DEVOTIONAL
+       TABLET RESPONSIVENESS
+------------------------- */
+
+@media (max-width: 900px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .hero-section {
+        padding: 80px 0;
+    }
+
+    .hero-content {
+        max-width: 760px;
+
+        margin-inline: auto;
+
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-inline: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-verse {
+        display: inline-block;
+
+        text-align: left;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+    }
+
+    .hero-card,
+    .hero-bible-card {
+        width: min(100%, 420px);
+    }
+
+    .daily-prayer-container {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .welcome-container {
+        align-items: flex-start;
+    }
+}
+/* =========================================================
+   PART 3: SPIRITUAL GROWTH, JOURNEY, SAVED DEVOTIONALS
+   AND DAILY REFLECTION
+========================================================= */
+
+
+/* -------------------------
+   23. SPIRITUAL GROWTH SECTION
+------------------------- */
+
+.spiritual-growth-section {
+    padding: 90px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f4f7fc 100%
+        );
+}
+
+.spiritual-growth-section .section-heading {
+    margin-bottom: 45px;
+}
+
+.spiritual-growth-content {
+    width: min(
+        calc(100% - 40px),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+}
+
+.spiritual-growth-intro {
+    max-width: 780px;
+
+    margin: 0 auto 45px;
+
+    color: var(--text-light);
+
+    text-align: center;
+
+    font-size: 1.02rem;
+    line-height: 1.9;
+}
+
+
+/* -------------------------
+   24. SPIRITUAL GROWTH CARDS
+------------------------- */
+
+.growth-grid,
+.spiritual-growth-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.growth-card,
+.spiritual-growth-card {
+    position: relative;
+
+    padding: 30px;
+
+    overflow: hidden;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+}
+
+.growth-card:hover,
+.spiritual-growth-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--shadow-md);
+
+    border-color: rgba(214, 167, 70, 0.6);
+}
+
+.growth-card-icon,
+.spiritual-growth-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    margin-bottom: 22px;
+
+    color: var(--primary);
+
+    background: #edf3ff;
+
+    border-radius: 17px;
+
+    font-size: 1.6rem;
+}
+
+.growth-card h3,
+.spiritual-growth-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--primary-dark);
+
+    font-size: 1.3rem;
+}
+
+.growth-card p,
+.spiritual-growth-card p {
+    color: var(--text-light);
+
+    font-size: 0.92rem;
+    line-height: 1.85;
+}
+
+.growth-card a,
+.spiritual-growth-card a {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 12px;
+
+    color: var(--primary);
+
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.growth-card a:hover,
+.spiritual-growth-card a:hover {
+    color: var(--secondary-dark);
+
+    gap: 12px;
+}
+
+
+/* -------------------------
+   25. SPIRITUAL JOURNEY
+------------------------- */
+
+.spiritual-journey-section {
+    padding: 85px 0;
+
+    color: var(--white);
+
+    background:
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(214, 167, 70, 0.12),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #0c2347,
+            #173b70
+        );
+}
+
+.spiritual-journey-section h2,
+.spiritual-journey-section h3 {
+    color: var(--white);
+}
+
+.spiritual-journey-section .section-heading p {
+    color: rgba(255, 255, 255, 0.76);
+}
+
+.journey-container {
+    width: min(
+        calc(100% - 40px),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+}
+
+.journey-dashboard {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.journey-stat-card {
+    position: relative;
+
+    padding: 32px 25px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+
+    transition: var(--transition);
+}
+
+.journey-stat-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+
+    transform: translateY(-5px);
+}
+
+.journey-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 18px;
+
+    color: var(--primary-dark);
+
+    background: var(--secondary);
+
+    border-radius: 50%;
+
+    font-size: 1.4rem;
+}
+
+.journey-stat-number,
+.stat-number {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--secondary-light);
+
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.journey-stat-label,
+.stat-label {
+    display: block;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.journey-description {
+    max-width: 750px;
+
+    margin: 35px auto 0;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    text-align: center;
+
+    font-size: 0.92rem;
+    line-height: 1.9;
+}
+
+
+/* -------------------------
+   26. COMPLETION PROGRESS
+------------------------- */
+
+.progress-section {
+    margin-top: 35px;
+    padding: 28px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+}
+
+.progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 15px;
+}
+
+.progress-header h3 {
+    margin: 0;
+
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+.progress-percentage {
+    color: var(--secondary-light);
+
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.progress-track,
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    border-radius: 50px;
+}
+
+.progress-fill,
+.progress-bar {
+    display: block;
+
+    width: 0;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--secondary),
+            var(--secondary-light)
+        );
+
+    border-radius: inherit;
+
+    transition: width 0.5s ease;
+}
+
+.progress-caption {
+    margin-top: 12px;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    font-size: 0.8rem;
+}
+
+
+/* -------------------------
+   27. SAVED DEVOTIONALS
+------------------------- */
+
+.saved-devotionals-section {
+    padding: 90px 0;
+
+    background: var(--white);
+}
+
+.saved-devotionals-container {
+    width: min(
+        calc(100% - 40px),
+        1000px
+    );
+
+    margin-inline: auto;
+}
+
+.saved-devotionals-list,
+#savedDevotionalsList {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.saved-devotional-card {
+    padding: 25px;
+
+    background: var(--off-white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    transition: var(--transition);
+}
+
+.saved-devotional-card:hover {
+    border-color: var(--secondary);
+
+    box-shadow: var(--shadow-sm);
+
+    transform: translateY(-3px);
+}
+
+.saved-devotional-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--primary-dark);
+
+    font-size: 1.3rem;
+}
+
+.saved-devotional-card p {
+    color: var(--text-light);
+
+    font-size: 0.9rem;
+}
+
+.saved-devotional-date {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: var(--secondary-dark);
+
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.saved-devotional-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.saved-devotional-actions button {
+    padding: 9px 14px;
+
+    color: var(--primary);
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.saved-devotional-actions button:hover {
+    color: var(--white);
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+}
+
+
+/* -------------------------
+   28. EMPTY SAVED STATE
+------------------------- */
+
+.saved-empty-state,
+#savedEmptyState {
+    grid-column: 1 / -1;
+
+    padding: 50px 25px;
+
+    text-align: center;
+
+    background: var(--off-white);
+
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radius-lg);
+}
+
+.saved-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 22px;
+
+    color: var(--primary);
+
+    background: #edf3ff;
+
+    border-radius: 50%;
+
+    font-size: 2rem;
+}
+
+.saved-empty-state h3 {
+    margin-bottom: 12px;
+
+    color: var(--primary-dark);
+
+    font-size: 1.4rem;
+}
+
+.saved-empty-state p {
+    max-width: 500px;
+
+    margin: 0 auto;
+
+    color: var(--text-light);
+
+    font-size: 0.92rem;
+}
+
+
+/* -------------------------
+   29. DAILY REFLECTION SECTION
+------------------------- */
+
+.daily-reflection-section {
+    padding: 90px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f4f7fc,
+            #ffffff
+        );
+}
+
+.reflection-container {
+    width: min(
+        calc(100% - 40px),
+        850px
+    );
+
+    margin-inline: auto;
+}
+
+.reflection-card {
+    padding: 40px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-md);
+}
+
+.reflection-intro {
+    margin-bottom: 30px;
+
+    color: var(--text-light);
+
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+.reflection-form,
+#dailyReflectionForm {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.form-group label {
+    color: var(--primary-dark);
+
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.form-group label .optional {
+    color: var(--text-light);
+
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    color: var(--text);
+
+    background: var(--off-white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.form-group textarea {
+    min-height: 130px;
+
+    resize: vertical;
+
+    line-height: 1.8;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    background: var(--white);
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(23, 59, 112, 0.08);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #97a3b5;
+}
+
+.reflection-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-top: 5px;
+}
+
+.reflection-status,
+#reflectionFormStatus {
+    display: block;
+
+    min-height: 24px;
+
+    margin-top: 15px;
+
+    color: var(--text-light);
+
+    font-size: 0.85rem;
+}
+
+.reflection-status.success {
+    color: var(--success);
+}
+
+.reflection-status.error {
+    color: var(--danger);
+}
+
+
+/* -------------------------
+   30. REFLECTION PRIVACY NOTE
+------------------------- */
+
+.reflection-privacy-note {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-top: 25px;
+    padding: 18px;
+
+    color: var(--text-light);
+
+    background: #f8faff;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+
+.reflection-privacy-note strong {
+    color: var(--primary);
+}
+
+
+/* -------------------------
+   31. SPIRITUAL GROWTH
+       TABLET RESPONSIVENESS
+------------------------- */
+
+@media (max-width: 900px) {
+    .growth-grid,
+    .spiritual-growth-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journey-dashboard {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .journey-stat-card {
+        padding: 25px 15px;
+    }
+
+    .journey-stat-number,
+    .stat-number {
+        font-size: 2.3rem;
+    }
+
+    .saved-devotionals-list,
+    #savedDevotionalsList {
+        grid-template-columns: 1fr;
+    }
+
+    .reflection-card {
+        padding: 30px;
+    }
+}
+
+
+/* -------------------------
+   32. SPIRITUAL GROWTH
+       MOBILE RESPONSIVENESS
+------------------------- */
+
+@media (max-width: 600px) {
+    .spiritual-growth-section,
+    .spiritual-journey-section,
+    .saved-devotionals-section,
+    .daily-reflection-section {
+        padding: 65px 0;
+    }
+
+    .growth-grid,
+    .spiritual-growth-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .growth-card,
+    .spiritual-growth-card {
+        padding: 25px;
+    }
+
+    .journey-dashboard {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+    .journey-stat-card {
+        padding: 25px 20px;
+    }
+
+    .journey-stat-icon {
+        width: 48px;
+        height: 48px;
+
+        margin-bottom: 14px;
+
+        font-size: 1.2rem;
+    }
+
+    .journey-stat-number,
+    .stat-number {
+        font-size: 2.2rem;
+    }
+
+    .progress-section {
+        padding: 22px 18px;
+    }
+
+    .progress-header {
+        align-items: flex-start;
+    }
+
+    .saved-empty-state,
+    #savedEmptyState {
+        padding: 35px 20px;
+    }
+
+    .reflection-card {
+        padding: 23px 18px;
+
+        border-radius: var(--radius-lg);
+    }
+
+    .reflection-form,
+    #dailyReflectionForm {
+        gap: 20px;
+    }
+
+    .form-group textarea {
+        min-height: 115px;
+    }
+
+    .reflection-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reflection-form-actions .btn {
+        width: 100%;
+    }
+}
+/* =========================================================
+   PART 4: BIBLE STUDY AND BIBLE READING PLAN
+========================================================= */
+
+
+/* -------------------------
+   33. BIBLE STUDY SECTION
+------------------------- */
+
+.bible-study-section {
+    padding: 90px 0;
+
+    background: var(--white);
+}
+
+.bible-study-container {
+    width: min(
+        calc(100% - 40px),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+}
+
+.bible-study-intro {
+    max-width: 760px;
+
+    margin: 0 auto 45px;
+
+    color: var(--text-light);
+
+    text-align: center;
+
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+
+/* -------------------------
+   34. BIBLE STUDY GRID
+------------------------- */
+
+.bible-study-grid,
+.study-resources-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.bible-study-card,
+.study-resource-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px;
+
+    background: var(--off-white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+}
+
+.bible-study-card:hover,
+.study-resource-card:hover {
+    transform: translateY(-6px);
+
+    background: var(--white);
+
+    border-color: var(--secondary);
+
+    box-shadow: var(--shadow-md);
+}
+
+.bible-study-icon,
+.study-resource-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    margin-bottom: 22px;
+
+    color: var(--primary);
+
+    background: #edf3ff;
+
+    border-radius: 18px;
+
+    font-size: 1.7rem;
+}
+
+.bible-study-card h3,
+.study-resource-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--primary-dark);
+
+    font-size: 1.35rem;
+}
+
+.bible-study-card p,
+.study-resource-card p {
+    flex-grow: 1;
+
+    margin-bottom: 20px;
+
+    color: var(--text-light);
+
+    font-size: 0.92rem;
+    line-height: 1.85;
+}
+
+.bible-study-card .btn,
+.study-resource-card .btn {
+    align-self: flex-start;
+}
+
+
+/* -------------------------
+   35. BIBLE STUDY TOPICS
+------------------------- */
+
+.study-topic-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.study-topic {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 13px;
+
+    color: var(--primary);
+
+    background: #edf3ff;
+
+    border: 1px solid #dce7fa;
+    border-radius: 50px;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.study-topic:hover {
+    color: var(--white);
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+}
+
+
+/* -------------------------
+   36. FEATURED STUDY
+------------------------- */
+
+.featured-study {
+    display: grid;
+
+    grid-template-columns: 0.85fr 1.15fr;
+
+    align-items: center;
+
+    gap: 40px;
+
+    margin-top: 55px;
+    padding: 40px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #edf3ff,
+            #f8faff
+        );
+
+    border: 1px solid #dce7fa;
+    border-radius: var(--radius-xl);
+}
+
+.featured-study-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 260px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(214, 167, 70, 0.22),
+            transparent 70%
+        );
+
+    border-radius: var(--radius-lg);
+}
+
+.featured-study-visual span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 150px;
+    height: 150px;
+
+    color: var(--white);
+
+    background: var(--primary);
+
+    border: 8px solid rgba(214, 167, 70, 0.3);
+    border-radius: 50%;
+
+    font-size: 4rem;
+
+    box-shadow: var(--shadow-md);
+}
+
+.featured-study-content h3 {
+    margin-bottom: 18px;
+
+    color: var(--primary-dark);
+
+    font-size: 1.8rem;
+}
+
+.featured-study-content p {
+    color: var(--text-light);
+
+    line-height: 1.9;
+}
+
+.featured-study-content .btn {
+    margin-top: 12px;
+}
+
+
+/* -------------------------
+   37. BIBLE READING PLAN
+------------------------- */
+
+.bible-reading-plan-section {
+    padding: 90px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f4f7fc,
+            #ffffff
+        );
+}
+
+.reading-plan-container {
+    width: min(
+        calc(100% - 40px),
+        1000px
+    );
+
+    margin-inline: auto;
+}
+
+.reading-plan-intro {
+    max-width: 760px;
+
+    margin: 0 auto 45px;
+
+    color: var(--text-light);
+
+    text-align: center;
+
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+
+/* -------------------------
+   38. READING PLAN SUMMARY
+------------------------- */
+
+.reading-plan-summary {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.reading-summary-card {
+    padding: 25px 20px;
+
+    text-align: center;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.reading-summary-icon {
+    margin-bottom: 12px;
+
+    font-size: 1.8rem;
+}
+
+.reading-summary-number {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--primary);
+
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.reading-summary-label {
+    color: var(--text-light);
+
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+
+/* -------------------------
+   39. READING PLAN CARD
+------------------------- */
+
+.reading-plan-card {
+    padding: 35px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-md);
+}
+
+.reading-plan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    margin-bottom: 28px;
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.reading-plan-header h3 {
+    margin-bottom: 8px;
+
+    color: var(--primary-dark);
+
+    font-size: 1.6rem;
+}
+
+.reading-plan-header p {
+    margin: 0;
+
+    color: var(--text-light);
+
+    font-size: 0.9rem;
+}
+
+.reading-plan-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 15px;
+
+    color: var(--secondary-dark);
+
+    background: #fff7e5;
+
+    border: 1px solid #f1dfb1;
+    border-radius: 50px;
+
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+
+/* -------------------------
+   40. READING PLAN SCHEDULE
+------------------------- */
+
+.reading-plan-schedule,
+#reading-plan-schedule {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.reading-day,
+.reading-plan-item {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 18px 20px;
+
+    background: var(--off-white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    transition: var(--transition);
+}
+
+.reading-day:hover,
+.reading-plan-item:hover {
+    background: #edf3ff;
+
+    border-color: #c8d8f2;
+}
+
+.reading-day-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    color: var(--white);
+
+    background: var(--primary);
+
+    border-radius: 14px;
+
+    font-weight: 800;
+}
+
+.reading-day-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.reading-day-content h4 {
+    margin-bottom: 5px;
+
+    color: var(--primary-dark);
+
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+}
+
+.reading-day-content p {
+    margin: 0;
+
+    color: var(--text-light);
+
+    font-size: 0.84rem;
+}
+
+.reading-day-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--text-light);
+
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+
+/* -------------------------
+   41. READING PLAN ACTIONS
+------------------------- */
+
+.reading-plan-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.reading-plan-actions .btn {
+    flex: 1 1 180px;
+}
+
+.reading-plan-note {
+    margin-top: 25px;
+    padding: 20px;
+
+    color: var(--text-light);
+
+    background: #fffaf0;
+
+    border-left: 4px solid var(--secondary);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+
+    font-size: 0.87rem;
+    line-height: 1.85;
+}
+
+
+/* -------------------------
+   42. BIBLE STUDY RESPONSIVENESS
+------------------------- */
+
+@media (max-width: 900px) {
+    .bible-study-grid,
+    .study-resources-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured-study {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding: 30px;
+    }
+
+    .featured-study-visual {
+        min-height: 220px;
+    }
+}
+
+
+/* -------------------------
+   43. BIBLE STUDY MOBILE
+------------------------- */
+
+@media (max-width: 600px) {
+    .bible-study-section,
+    .bible-reading-plan-section,
+    .reading-plan-section {
+        padding: 65px 0;
+    }
+
+    .bible-study-grid,
+    .study-resources-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .bible-study-card,
+    .study-resource-card {
+        padding: 25px;
+    }
+
+    .featured-study {
+        padding: 22px;
+
+        border-radius: var(--radius-lg);
+    }
+
+    .featured-study-visual {
+        min-height: 180px;
+    }
+
+    .featured-study-visual span {
+        width: 115px;
+        height: 115px;
+
+        font-size: 3rem;
+    }
+
+    .reading-plan-summary {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    .reading-summary-card {
+        display: flex;
+        align-items: center;
+
+        gap: 16px;
+
+        padding: 20px;
+
+        text-align: left;
+    }
+
+    .reading-summary-icon {
+        margin: 0;
+
+        font-size: 1.6rem;
+    }
+
+    .reading-summary-number {
+        margin: 0;
+
+        font-size: 1.5rem;
+    }
+
+    .reading-plan-card {
+        padding: 23px 18px;
+
+        border-radius: var(--radius-lg);
+    }
+
+    .reading-plan-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reading-day,
+    .reading-plan-item {
+        align-items: flex-start;
+
+        gap: 12px;
+
+        padding: 15px 12px;
+    }
+
+    .reading-day-number {
+        width: 40px;
+        height: 40px;
+
+        border-radius: 11px;
+
+        font-size: 0.85rem;
+    }
+
+    .reading-day-status {
+        font-size: 0.7rem;
+    }
+
+    .reading-plan-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reading-plan-actions .btn {
+        width: 100%;
+    }
+}
+/* =========================================================
+   PART 5 OF 8
+   ABOUT GHOM, MISSION, VISION, CORE VALUES & CONTACT
+   ========================================================= */
+
+
+/* =========================================================
+   1. ABOUT GHOM SECTION
+   ========================================================= */
+
+.about-section,
+#about {
+    position: relative;
+    padding: 100px 0;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(37, 99, 235, 0.06),
+            transparent 30%
+        ),
+        var(--color-background, #ffffff);
+}
+
+.about-section::before,
+#about::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(245, 158, 11, 0.06);
+    pointer-events: none;
+}
+
+.about-section .container,
+#about .container,
+#about .section-container {
+    position: relative;
+    z-index: 1;
+}
+
+.about-container,
+.about-content,
+.ministry-about-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 60px;
+}
+
+.about-image,
+.about-logo-container,
+.ministry-logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 35px;
+    border: 1px solid rgba(37, 99, 235, 0.1);
+    border-radius: var(--radius-xl, 28px);
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 0.98),
+            rgba(239, 246, 255, 0.9)
+        );
+    box-shadow: var(--shadow-lg, 0 18px 45px rgba(15, 23, 42, 0.1));
+}
+
+.about-image img,
+.about-logo-container img,
+.ministry-logo-wrapper img,
+#about img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.about-image img,
+.about-logo-container img,
+.ministry-logo-wrapper img {
+    width: min(100%, 320px);
+    max-height: 320px;
+}
+
+.about-content-text,
+.about-text,
+.ministry-about-text {
+    min-width: 0;
+}
+
+.about-content-text h2,
+.about-text h2,
+.ministry-about-text h2 {
+    margin-bottom: 22px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.about-content-text p,
+.about-text p,
+.ministry-about-text p,
+#about > p {
+    margin-bottom: 18px;
+    color: var(--color-text, #475569);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.about-highlight,
+.ministry-highlight {
+    margin-top: 28px;
+    padding: 22px 24px;
+    border-left: 4px solid var(--color-gold, #f59e0b);
+    border-radius: 0 14px 14px 0;
+    background: rgba(245, 158, 11, 0.08);
+}
+
+.about-highlight p,
+.ministry-highlight p {
+    margin: 0;
+    color: var(--color-heading, #0f172a);
+    font-weight: 600;
+}
+
+.about-badge,
+.ministry-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 8px 14px;
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.07);
+    color: var(--color-primary, #2563eb);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   2. MINISTRY PURPOSE: MISSION & VISION
+   ========================================================= */
+
+.ministry-purpose-section,
+#ministry-purpose {
+    position: relative;
+    padding: 90px 0;
+    background: var(--color-background-alt, #f8fafc);
+}
+
+.ministry-purpose-container,
+.purpose-container {
+    width: min(100% - 40px, 1150px);
+    margin-inline: auto;
+}
+
+.ministry-purpose-header,
+.purpose-header {
+    max-width: 720px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.ministry-purpose-header h2,
+.purpose-header h2,
+#ministry-purpose h2 {
+    margin-bottom: 16px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.25;
+}
+
+.ministry-purpose-header p,
+.purpose-header p {
+    color: var(--color-text, #475569);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.purpose-grid,
+.mission-vision-grid,
+.ministry-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.purpose-card,
+.mission-card,
+.vision-card,
+.mission-vision-card {
+    position: relative;
+    overflow: hidden;
+    padding: 36px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-xl, 28px);
+    background: var(--color-surface, #ffffff);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(15, 23, 42, 0.06));
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.purpose-card:hover,
+.mission-card:hover,
+.vision-card:hover,
+.mission-vision-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(37, 99, 235, 0.25);
+    box-shadow: var(--shadow-lg, 0 18px 45px rgba(15, 23, 42, 0.1));
+}
+
+.purpose-card::after,
+.mission-card::after,
+.vision-card::after,
+.mission-vision-card::after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    bottom: -55px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.055);
+    pointer-events: none;
+}
+
+.purpose-icon,
+.mission-icon,
+.vision-icon {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 24px;
+    place-items: center;
+    border-radius: 20px;
+    background: rgba(37, 99, 235, 0.09);
+    color: var(--color-primary, #2563eb);
+    font-size: 1.7rem;
+}
+
+.vision-card .purpose-icon,
+.vision-card .vision-icon {
+    background: rgba(245, 158, 11, 0.13);
+    color: var(--color-gold-dark, #b45309);
+}
+
+.purpose-card h3,
+.mission-card h3,
+.vision-card h3,
+.mission-vision-card h3 {
+    margin-bottom: 14px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.6rem;
+    line-height: 1.3;
+}
+
+.purpose-card p,
+.mission-card p,
+.vision-card p,
+.mission-vision-card p {
+    margin-bottom: 0;
+    color: var(--color-text, #475569);
+    font-size: 0.98rem;
+    line-height: 1.85;
+}
+
+
+/* =========================================================
+   3. CORE VALUES SECTION
+   ========================================================= */
+
+.core-values-section,
+#core-values {
+    position: relative;
+    padding: 100px 0;
+    background: var(--color-background, #ffffff);
+}
+
+.core-values-container,
+.values-container {
+    width: min(100% - 40px, 1200px);
+    margin-inline: auto;
+}
+
+.core-values-header,
+.values-header {
+    max-width: 740px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.core-values-header h2,
+.values-header h2,
+#core-values h2 {
+    margin-bottom: 16px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.25;
+}
+
+.core-values-header p,
+.values-header p {
+    color: var(--color-text, #475569);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.core-values-grid,
+.values-grid,
+.core-value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.core-value-card,
+.value-card,
+.core-values-card {
+    position: relative;
+    padding: 30px 26px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 20px);
+    background: var(--color-surface, #ffffff);
+    box-shadow: var(--shadow-sm, 0 4px 15px rgba(15, 23, 42, 0.04));
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.core-value-card:hover,
+.value-card:hover,
+.core-values-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(37, 99, 235, 0.28);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(15, 23, 42, 0.08));
+}
+
+.core-value-icon,
+.value-icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 20px;
+    place-items: center;
+    border-radius: 16px;
+    background: rgba(37, 99, 235, 0.09);
+    color: var(--color-primary, #2563eb);
+    font-size: 1.45rem;
+}
+
+.core-value-card:nth-child(3n + 2) .core-value-icon,
+.value-card:nth-child(3n + 2) .value-icon {
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--color-gold-dark, #b45309);
+}
+
+.core-value-card:nth-child(3n) .core-value-icon,
+.value-card:nth-child(3n) .value-icon {
+    background: rgba(22, 163, 74, 0.1);
+    color: #15803d;
+}
+
+.core-value-card h3,
+.value-card h3,
+.core-values-card h3 {
+    margin-bottom: 12px;
+    color: var(--color-heading, #0f172a);
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.core-value-card p,
+.value-card p,
+.core-values-card p {
+    margin: 0;
+    color: var(--color-text, #475569);
+    font-size: 0.94rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   4. WELCOME MESSAGE FROM THE MINISTRY
+   ========================================================= */
+
+.ministry-welcome-section,
+#welcome-message,
+#ministry-welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 95px 0;
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary-dark, #1e3a8a),
+            var(--color-primary, #2563eb)
+        );
+    color: #ffffff;
+}
+
+.ministry-welcome-section::before,
+#welcome-message::before,
+#ministry-welcome::before {
+    content: "";
+    position: absolute;
+    top: -130px;
+    right: -100px;
+    width: 340px;
+    height: 340px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ministry-welcome-section::after,
+#welcome-message::after,
+#ministry-welcome::after {
+    content: "";
+    position: absolute;
+    bottom: -180px;
+    left: -90px;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ministry-welcome-container,
+.welcome-message-container {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 40px, 950px);
+    margin-inline: auto;
+    text-align: center;
+}
+
+.ministry-welcome-container h2,
+.welcome-message-container h2,
+#ministry-welcome h2 {
+    margin-bottom: 25px;
+    color: #ffffff;
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2;
+}
+
+.ministry-welcome-container p,
+.welcome-message-container p,
+#ministry-welcome p {
+    max-width: 820px;
+    margin: 0 auto 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.02rem;
+    line-height: 1.95;
+}
+
+.ministry-welcome-container .welcome-signature,
+.welcome-message-container .welcome-signature {
+    margin-top: 32px;
+    color: #fde68a;
+    font-weight: 800;
+}
+
+.ministry-welcome-container .welcome-role,
+.welcome-message-container .welcome-role {
+    display: block;
+    margin-top: 5px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+}
+
+
+/* =========================================================
+   5. CONTACT SECTION
+   ========================================================= */
+
+.contact-section,
+#contact {
+    position: relative;
+    padding: 100px 0;
+    background: var(--color-background-alt, #f8fafc);
+}
+
+.contact-container,
+.contact-section-container {
+    width: min(100% - 40px, 1200px);
+    margin-inline: auto;
+}
+
+.contact-header,
+.contact-section-header {
+    max-width: 760px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.contact-header h2,
+.contact-section-header h2,
+#contact h2 {
+    margin-bottom: 16px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.25;
+}
+
+.contact-header p,
+.contact-section-header p {
+    color: var(--color-text, #475569);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.contact-grid,
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 35px;
+}
+
+.contact-information,
+.contact-info-card {
+    padding: 34px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-xl, 28px);
+    background: var(--color-surface, #ffffff);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(15, 23, 42, 0.06));
+}
+
+.contact-information h3,
+.contact-info-card h3 {
+    margin-bottom: 16px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.65rem;
+    line-height: 1.3;
+}
+
+.contact-information > p,
+.contact-info-card > p {
+    margin-bottom: 26px;
+    color: var(--color-text, #475569);
+    font-size: 0.97rem;
+    line-height: 1.85;
+}
+
+.contact-detail,
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 23px;
+}
+
+.contact-detail-icon,
+.contact-info-icon {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(37, 99, 235, 0.09);
+    color: var(--color-primary, #2563eb);
+    font-size: 1.2rem;
+}
+
+.contact-detail-content,
+.contact-info-content {
+    min-width: 0;
+}
+
+.contact-detail-content h4,
+.contact-info-content h4 {
+    margin-bottom: 5px;
+    color: var(--color-heading, #0f172a);
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.contact-detail-content p,
+.contact-info-content p {
+    margin: 0;
+    color: var(--color-text, #475569);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.contact-detail-content a,
+.contact-info-content a {
+    color: var(--color-primary, #2563eb);
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-detail-content a:hover,
+.contact-info-content a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   6. CONTACT FORM CARD
+   ========================================================= */
+
+.contact-form-card,
+.prayer-request-card {
+    min-width: 0;
+    padding: 36px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-xl, 28px);
+    background: var(--color-surface, #ffffff);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(15, 23, 42, 0.06));
+}
+
+.contact-form-card h3,
+.prayer-request-card h3 {
+    margin-bottom: 12px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.65rem;
+    line-height: 1.3;
+}
+
+.contact-form-card > p,
+.prayer-request-card > p {
+    margin-bottom: 26px;
+    color: var(--color-text, #475569);
+    font-size: 0.96rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   7. SHARED FORM ELEMENTS
+   ========================================================= */
+
+form {
+    width: 100%;
+}
+
+.form-row,
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    margin-bottom: 21px;
+}
+
+.form-group label,
+form label {
+    color: var(--color-heading, #0f172a);
+    font-size: 0.92rem;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.form-group label .required,
+.required-indicator {
+    color: #dc2626;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"],
+form input[type="date"],
+form input[type="url"],
+form select,
+form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 13px 15px;
+    border: 1px solid var(--color-border, #cbd5e1);
+    border-radius: 12px;
+    outline: none;
+    background: var(--color-surface, #ffffff);
+    color: var(--color-text, #334155);
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.form-group textarea,
+form textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+form input::placeholder,
+form textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover,
+form input:hover,
+form select:hover,
+form textarea:hover {
+    border-color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: var(--color-primary, #2563eb);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled,
+form input:disabled,
+form select:disabled,
+form textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.form-group small,
+.form-help-text {
+    color: var(--color-muted, #64748b);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.checkbox-group,
+.form-checkbox,
+.privacy-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin: 8px 0 22px;
+}
+
+.checkbox-group input[type="checkbox"],
+.form-checkbox input[type="checkbox"],
+.privacy-consent input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--color-primary, #2563eb);
+}
+
+.checkbox-group label,
+.form-checkbox label,
+.privacy-consent label {
+    color: var(--color-text, #475569);
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.form-submit,
+.contact-submit,
+.prayer-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+    min-height: 50px;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-primary, #2563eb);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-submit:hover,
+.contact-submit:hover,
+.prayer-submit:hover {
+    transform: translateY(-2px);
+    background: var(--color-primary-dark, #1d4ed8);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.27);
+}
+
+.form-submit:active,
+.contact-submit:active,
+.prayer-submit:active {
+    transform: translateY(0);
+}
+
+.form-submit:focus-visible,
+.contact-submit:focus-visible,
+.prayer-submit:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 4px;
+}
+
+.form-status,
+.form-message,
+#prayerRequestStatus,
+#testimonyStatus {
+    margin-top: 18px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+.form-status:empty,
+.form-message:empty,
+#prayerRequestStatus:empty,
+#testimonyStatus:empty {
+    display: none;
+}
+
+.form-status.success,
+.form-message.success,
+.status-success {
+    border: 1px solid #86efac;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.form-status.error,
+.form-message.error,
+.status-error {
+    border: 1px solid #fca5a5;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+
+/* =========================================================
+   8. PRAYER REQUEST FORM
+   ========================================================= */
+
+#prayerRequestForm {
+    display: block;
+}
+
+#prayerRequestForm button[type="submit"] {
+    width: 100%;
+}
+
+#prayerRequestForm textarea {
+    min-height: 150px;
+}
+
+#prayerRequestForm input[type="checkbox"] {
+    accent-color: var(--color-primary, #2563eb);
+}
+
+
+/* =========================================================
+   9. CONTACT SOCIAL LINKS
+   ========================================================= */
+
+.contact-social-links,
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.contact-social-links a,
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 15px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 10px;
+    background: var(--color-surface, #ffffff);
+    color: var(--color-heading, #0f172a);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.contact-social-links a:hover,
+.social-links a:hover {
+    border-color: var(--color-primary, #2563eb);
+    background: rgba(37, 99, 235, 0.06);
+    color: var(--color-primary, #2563eb);
+}
+
+
+/* =========================================================
+   10. RESPONSIVE: ABOUT AND CONTACT
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .about-container,
+    .about-content,
+    .ministry-about-content {
+        gap: 38px;
+    }
+
+    .about-image,
+    .about-logo-container,
+    .ministry-logo-wrapper {
+        min-height: 300px;
+        padding: 25px;
+    }
+
+    .core-values-grid,
+    .values-grid,
+    .core-value-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-grid,
+    .contact-layout {
+        gap: 24px;
+    }
+
+    .contact-information,
+    .contact-info-card,
+    .contact-form-card,
+    .prayer-request-card {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 760px) {
+    .about-section,
+    #about,
+    .core-values-section,
+    #core-values,
+    .contact-section,
+    #contact {
+        padding: 72px 0;
+    }
+
+    .ministry-purpose-section,
+    #ministry-purpose {
+        padding: 70px 0;
+    }
+
+    .ministry-welcome-section,
+    #welcome-message,
+    #ministry-welcome {
+        padding: 75px 0;
+    }
+
+    .about-container,
+    .about-content,
+    .ministry-about-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .about-image,
+    .about-logo-container,
+    .ministry-logo-wrapper {
+        width: min(100%, 520px);
+        min-height: 260px;
+        margin-inline: auto;
+    }
+
+    .about-image img,
+    .about-logo-container img,
+    .ministry-logo-wrapper img {
+        width: min(100%, 250px);
+        max-height: 250px;
+    }
+
+    .purpose-grid,
+    .mission-vision-grid,
+    .ministry-purpose-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .purpose-card,
+    .mission-card,
+    .vision-card,
+    .mission-vision-card {
+        padding: 28px;
+    }
+
+    .core-values-grid,
+    .values-grid,
+    .core-value-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .core-value-card,
+    .value-card,
+    .core-values-card {
+        padding: 24px 20px;
+    }
+
+    .contact-grid,
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .contact-information,
+    .contact-info-card,
+    .contact-form-card,
+    .prayer-request-card {
+        padding: 26px;
+    }
+}
+
+@media (max-width: 520px) {
+    .ministry-purpose-container,
+    .purpose-container,
+    .core-values-container,
+    .values-container,
+    .contact-container,
+    .contact-section-container,
+    .ministry-welcome-container,
+    .welcome-message-container {
+        width: min(100% - 30px, 1200px);
+    }
+
+    .core-values-grid,
+    .values-grid,
+    .core-value-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .core-value-card,
+    .value-card,
+    .core-values-card {
+        padding: 25px;
+    }
+
+    .form-row,
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-information,
+    .contact-info-card,
+    .contact-form-card,
+    .prayer-request-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .contact-detail,
+    .contact-info-item {
+        gap: 12px;
+    }
+
+    .contact-detail-icon,
+    .contact-info-icon {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .form-submit,
+    .contact-submit,
+    .prayer-submit {
+        width: 100%;
+    }
+
+    .contact-social-links,
+    .social-links {
+        gap: 9px;
+    }
+
+    .contact-social-links a,
+    .social-links a {
+        flex: 1 1 auto;
+    }
+}
+
+
+/* =========================================================
+   END OF CSS PART 5 OF 8
+   Continue with Part 6 at the bottom of style.css.
+   ========================================================= */
+   
+   /* =========================================================
+   PART 6 OF 8
+   TESTIMONIES, FAQ, DAILY COMMITMENT & QUICK LINKS
+   ========================================================= */
+
+
+/* =========================================================
+   1. TESTIMONY SECTION
+   ========================================================= */
+
+.testimony-section,
+#testimony {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    background: var(--color-background, #ffffff);
+}
+
+.testimony-section::before,
+#testimony::before {
+    content: "";
+    position: absolute;
+    top: 40px;
+    left: -100px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.045);
+    pointer-events: none;
+}
+
+.testimony-container,
+.testimony-section-container {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 40px, 1150px);
+    margin-inline: auto;
+}
+
+.testimony-header,
+.testimony-section-header {
+    max-width: 760px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.testimony-header h2,
+.testimony-section-header h2,
+#testimony h2 {
+    margin-bottom: 16px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.25;
+}
+
+.testimony-header p,
+.testimony-section-header p {
+    color: var(--color-text, #475569);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.testimony-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 35px;
+}
+
+.testimony-introduction,
+.testimony-info {
+    padding: 32px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-xl, 28px);
+    background: var(--color-surface, #ffffff);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(15, 23, 42, 0.06));
+}
+
+.testimony-introduction h3,
+.testimony-info h3 {
+    margin-bottom: 16px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.55rem;
+    line-height: 1.35;
+}
+
+.testimony-introduction p,
+.testimony-info p {
+    margin-bottom: 18px;
+    color: var(--color-text, #475569);
+    font-size: 0.97rem;
+    line-height: 1.85;
+}
+
+.testimony-introduction p:last-child,
+.testimony-info p:last-child {
+    margin-bottom: 0;
+}
+
+.testimony-scripture {
+    margin-top: 26px;
+    padding: 22px;
+    border-left: 4px solid var(--color-gold, #f59e0b);
+    border-radius: 0 14px 14px 0;
+    background: rgba(245, 158, 11, 0.08);
+}
+
+.testimony-scripture p {
+    margin-bottom: 10px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.testimony-scripture span {
+    color: var(--color-muted, #64748b);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.testimony-form-card {
+    min-width: 0;
+    padding: 35px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-xl, 28px);
+    background: var(--color-surface, #ffffff);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(15, 23, 42, 0.06));
+}
+
+.testimony-form-card h3 {
+    margin-bottom: 12px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.6rem;
+    line-height: 1.35;
+}
+
+.testimony-form-card > p {
+    margin-bottom: 26px;
+    color: var(--color-text, #475569);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+#testimonyForm {
+    width: 100%;
+}
+
+#testimonyForm textarea {
+    min-height: 160px;
+}
+
+#testimonyForm button[type="submit"] {
+    width: 100%;
+}
+
+.testimony-privacy-note {
+    margin-top: 16px;
+    color: var(--color-muted, #64748b);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+#testimonyStatus {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   2. FAQ SECTION
+   ========================================================= */
+
+.faq-section,
+#faq {
+    position: relative;
+    padding: 100px 0;
+    background: var(--color-background-alt, #f8fafc);
+}
+
+.faq-container,
+.faq-section-container {
+    width: min(100% - 40px, 950px);
+    margin-inline: auto;
+}
+
+.faq-header,
+.faq-section-header {
+    max-width: 720px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.faq-header h2,
+.faq-section-header h2,
+#faq > h2 {
+    margin-bottom: 16px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.25;
+}
+
+.faq-header p,
+.faq-section-header p {
+    color: var(--color-text, #475569);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.faq-list,
+.faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-item,
+.faq-card {
+    overflow: hidden;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 16px;
+    background: var(--color-surface, #ffffff);
+    box-shadow: var(--shadow-sm, 0 4px 15px rgba(15, 23, 42, 0.035));
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.faq-item:hover,
+.faq-card:hover {
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+.faq-item.active,
+.faq-card.active,
+.faq-item:has(.faq-toggle[aria-expanded="true"]) {
+    border-color: rgba(37, 99, 235, 0.35);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(15, 23, 42, 0.06));
+}
+
+.faq-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    min-height: 72px;
+    padding: 21px 24px;
+    border: 0;
+    background: transparent;
+    color: var(--color-heading, #0f172a);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.faq-toggle:hover {
+    color: var(--color-primary, #2563eb);
+}
+
+.faq-toggle:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.3);
+    outline-offset: -4px;
+    border-radius: 12px;
+}
+
+.faq-toggle::after {
+    content: "+";
+    display: grid;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--color-primary, #2563eb);
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1;
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.faq-toggle[aria-expanded="true"]::after {
+    content: "−";
+    transform: rotate(180deg);
+    background: var(--color-primary, #2563eb);
+    color: #ffffff;
+}
+
+.faq-answer {
+    padding: 0 24px 23px;
+    color: var(--color-text, #475569);
+    font-size: 0.96rem;
+    line-height: 1.9;
+}
+
+.faq-answer p {
+    margin: 0 0 12px;
+}
+
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.faq-answer a {
+    color: var(--color-primary, #2563eb);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.faq-answer ul,
+.faq-answer ol {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+.faq-answer li {
+    margin-bottom: 7px;
+}
+
+.faq-answer[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   3. DAILY COMMITMENT CALL TO ACTION
+   ========================================================= */
+
+.daily-commitment-section,
+#daily-commitment {
+    position: relative;
+    overflow: hidden;
+    padding: 90px 0;
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary-dark, #1e3a8a),
+            #1d4ed8 65%,
+            #2563eb
+        );
+    color: #ffffff;
+}
+
+.daily-commitment-section::before,
+#daily-commitment::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: -70px;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.daily-commitment-section::after,
+#daily-commitment::after {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    left: -90px;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.commitment-container,
+.daily-commitment-container {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 40px, 900px);
+    margin-inline: auto;
+    text-align: center;
+}
+
+.commitment-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    padding: 9px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fde68a;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.commitment-container h2,
+.daily-commitment-container h2,
+#daily-commitment h2 {
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2;
+}
+
+.commitment-container p,
+.daily-commitment-container p,
+#daily-commitment p {
+    max-width: 730px;
+    margin: 0 auto 30px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.02rem;
+    line-height: 1.9;
+}
+
+.commitment-actions,
+.daily-commitment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.commitment-actions a,
+.daily-commitment-actions a,
+#daily-commitment .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 14px 24px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--color-primary-dark, #1e3a8a);
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.commitment-actions a:hover,
+.daily-commitment-actions a:hover,
+#daily-commitment .button:hover {
+    transform: translateY(-3px);
+    background: #fef3c7;
+    color: #78350f;
+}
+
+.commitment-actions a.secondary,
+.daily-commitment-actions a.secondary,
+#daily-commitment .button-secondary {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: transparent;
+    color: #ffffff;
+}
+
+.commitment-actions a.secondary:hover,
+.daily-commitment-actions a.secondary:hover,
+#daily-commitment .button-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   4. QUICK LINKS SECTION
+   ========================================================= */
+
+.quick-links-section,
+#quick-links {
+    padding: 75px 0;
+    background: var(--color-background, #ffffff);
+}
+
+.quick-links-container {
+    width: min(100% - 40px, 1150px);
+    margin-inline: auto;
+}
+
+.quick-links-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.quick-links-header h2,
+#quick-links h2 {
+    margin-bottom: 12px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    line-height: 1.3;
+}
+
+.quick-links-header p {
+    color: var(--color-text, #475569);
+    font-size: 0.97rem;
+    line-height: 1.8;
+}
+
+.quick-links-grid,
+.quick-link-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.quick-link-card,
+.quick-links-grid a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    min-height: 150px;
+    padding: 24px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 18px;
+    background: var(--color-surface, #ffffff);
+    color: var(--color-heading, #0f172a);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm, 0 4px 15px rgba(15, 23, 42, 0.04));
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.quick-link-card:hover,
+.quick-links-grid a:hover {
+    transform: translateY(-5px);
+    border-color: rgba(37, 99, 235, 0.3);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(15, 23, 42, 0.08));
+}
+
+.quick-link-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(37, 99, 235, 0.09);
+    color: var(--color-primary, #2563eb);
+    font-size: 1.3rem;
+}
+
+.quick-link-card h3,
+.quick-links-grid a h3 {
+    margin: 0;
+    color: var(--color-heading, #0f172a);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.quick-link-card p,
+.quick-links-grid a p {
+    margin: 0;
+    color: var(--color-text, #64748b);
+    font-size: 0.87rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   5. RESPONSIVE: TESTIMONY AND FAQ
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .testimony-layout {
+        gap: 24px;
+    }
+
+    .testimony-introduction,
+    .testimony-info,
+    .testimony-form-card {
+        padding: 28px;
+    }
+
+    .quick-links-grid,
+    .quick-link-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .testimony-section,
+    #testimony,
+    .faq-section,
+    #faq {
+        padding: 75px 0;
+    }
+
+    .testimony-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .testimony-introduction,
+    .testimony-info,
+    .testimony-form-card {
+        padding: 26px;
+    }
+
+    .daily-commitment-section,
+    #daily-commitment {
+        padding: 75px 0;
+    }
+
+    .faq-toggle {
+        min-height: 65px;
+        padding: 18px 20px;
+        font-size: 0.96rem;
+    }
+
+    .faq-answer {
+        padding: 0 20px 21px;
+        font-size: 0.93rem;
+    }
+
+    .quick-links-section,
+    #quick-links {
+        padding: 65px 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .testimony-container,
+    .testimony-section-container,
+    .faq-container,
+    .faq-section-container,
+    .quick-links-container,
+    .commitment-container,
+    .daily-commitment-container {
+        width: min(100% - 30px, 1150px);
+    }
+
+    .testimony-introduction,
+    .testimony-info,
+    .testimony-form-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .faq-list,
+    .faq-accordion {
+        gap: 12px;
+    }
+
+    .faq-toggle {
+        gap: 12px;
+        padding: 17px 15px;
+        font-size: 0.91rem;
+    }
+
+    .faq-toggle::after {
+        flex-basis: 29px;
+        width: 29px;
+        height: 29px;
+    }
+
+    .faq-answer {
+        padding: 0 15px 18px;
+        font-size: 0.9rem;
+    }
+
+    .commitment-actions,
+    .daily-commitment-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .commitment-actions a,
+    .daily-commitment-actions a,
+    #daily-commitment .button {
+        width: 100%;
+    }
+
+    .quick-links-grid,
+    .quick-link-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .quick-link-card,
+    .quick-links-grid a {
+        min-height: auto;
+        padding: 21px;
+    }
+}
+
+
+/* =========================================================
+   END OF CSS PART 6 OF 8
+   Continue with Part 7 at the bottom of style.css.
+   ========================================================= */
+   
+   /* =========================================================
+   PART 7 OF 8
+   FOOTER, MOBILE NAVIGATION, BACK-TO-TOP,
+   OVERLAYS, THEME TOGGLE & ACCESSIBILITY
+   ========================================================= */
+
+
+/* =========================================================
+   1. WEBSITE FOOTER
+   ========================================================= */
+
+.site-footer,
+#siteFooter {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 0 25px;
+    background: #0b1220;
+    color: #cbd5e1;
+}
+
+.site-footer::before,
+#siteFooter::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    right: -100px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.footer-container {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 40px, 1200px);
+    margin-inline: auto;
+}
+
+.footer-main,
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 38px;
+    padding-bottom: 50px;
+}
+
+.footer-brand,
+.footer-column {
+    min-width: 0;
+}
+
+.footer-brand {
+    max-width: 350px;
+}
+
+.footer-brand a,
+.footer-logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-brand img,
+.footer-logo {
+    display: block;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.footer-brand h3,
+.footer-brand-name {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.footer-brand p {
+    margin: 0 0 18px;
+    color: #aab6c8;
+    font-size: 0.92rem;
+    line-height: 1.9;
+}
+
+.footer-column h3,
+.footer-column h4,
+.footer-heading {
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links li {
+    margin: 0;
+    padding: 0;
+}
+
+.footer-links a,
+.footer-column a {
+    color: #aab6c8;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-column a:hover {
+    padding-left: 4px;
+    color: #fbbf24;
+}
+
+.footer-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.footer-social-links a {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 1rem;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.footer-social-links a:hover {
+    transform: translateY(-3px);
+    border-color: #fbbf24;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.footer-bottom a {
+    color: #fbbf24;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+.footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer-legal-links a {
+    color: #94a3b8;
+    font-size: 0.84rem;
+    text-decoration: none;
+}
+
+.footer-legal-links a:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   2. BACK-TO-TOP BUTTON
+   ========================================================= */
+
+.back-to-top,
+#backToTop {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 15px;
+    background: var(--color-primary, #2563eb);
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.2);
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease,
+        background-color 0.2s ease;
+}
+
+.back-to-top.visible,
+#backToTop.visible,
+.back-to-top.show,
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top:hover,
+#backToTop:hover {
+    background: var(--color-primary-dark, #1d4ed8);
+    transform: translateY(-4px);
+}
+
+.back-to-top:focus-visible,
+#backToTop:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.4);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   3. MOBILE QUICK NAVIGATION
+   ========================================================= */
+
+.mobile-quick-navigation,
+#mobileQuickNavigation {
+    display: none;
+}
+
+.mobile-quick-navigation a,
+#mobileQuickNavigation a {
+    color: var(--color-text, #475569);
+    text-decoration: none;
+}
+
+.mobile-quick-navigation a.active,
+#mobileQuickNavigation a.active {
+    color: var(--color-primary, #2563eb);
+}
+
+.mobile-quick-navigation a:focus-visible,
+#mobileQuickNavigation a:focus-visible {
+    outline: 2px solid var(--color-primary, #2563eb);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   4. MOBILE MENU OVERLAY
+   ========================================================= */
+
+.website-overlay,
+#websiteOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    background: rgba(2, 6, 23, 0.62);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.website-overlay.active,
+#websiteOverlay.active,
+.website-overlay.visible,
+#websiteOverlay.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* =========================================================
+   5. THEME TOGGLE BUTTON
+   ========================================================= */
+
+.theme-toggle,
+#themeToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 9px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 12px;
+    background: var(--color-surface, #ffffff);
+    color: var(--color-heading, #0f172a);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.theme-toggle:hover,
+#themeToggle:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary, #2563eb);
+    color: var(--color-primary, #2563eb);
+}
+
+.theme-toggle:focus-visible,
+#themeToggle:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.3);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   6. LIVE ANNOUNCEMENT REGION
+   ========================================================= */
+
+.live-announcement,
+#liveAnnouncement {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    z-index: 1200;
+    width: min(90%, 500px);
+    padding: 15px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease;
+}
+
+.live-announcement.visible,
+#liveAnnouncement.visible,
+.live-announcement.show,
+#liveAnnouncement.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+
+/* =========================================================
+   7. GENERAL STATUS MESSAGES
+   ========================================================= */
+
+.status-message,
+.success-message,
+.error-message,
+.info-message {
+    display: block;
+    margin: 16px 0;
+    padding: 13px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.success-message {
+    border-color: #86efac;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.error-message {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.info-message {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+
+/* =========================================================
+   8. ACCESSIBILITY HELPERS
+   ========================================================= */
+
+.sr-only,
+.visually-hidden {
+    position: absolute !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    border: 0 !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2);
+    transform: translateY(-160%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    scroll-margin-top: 100px;
+}
+
+section[id],
+footer[id] {
+    scroll-margin-top: 95px;
+}
+
+
+/* =========================================================
+   9. LOADING AND DISABLED STATES
+   ========================================================= */
+
+.is-loading,
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+button:disabled,
+button[disabled],
+input:disabled,
+textarea:disabled,
+select:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.spinner,
+.loading-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: ghSpinner 0.7s linear infinite;
+}
+
+@keyframes ghSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   10. BASIC ANIMATIONS
+   ========================================================= */
+
+@keyframes ghFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ghFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ghPulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.12);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+    }
+}
+
+.fade-in {
+    animation: ghFadeIn 0.6s ease both;
+}
+
+.fade-up {
+    animation: ghFadeUp 0.6s ease both;
+}
+
+.pulse-animation {
+    animation: ghPulse 2.2s ease infinite;
+}
+
+
+/* =========================================================
+   11. REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   12. RESPONSIVE FOOTER
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .footer-main,
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+    .footer-brand {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .site-footer,
+    #siteFooter {
+        padding-top: 60px;
+    }
+
+    .footer-main,
+    .footer-grid {
+        gap: 30px;
+        padding-bottom: 35px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .back-to-top,
+    #backToTop {
+        right: 16px;
+        bottom: 88px;
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+    }
+
+    .live-announcement,
+    #liveAnnouncement {
+        bottom: 85px;
+    }
+}
+
+@media (max-width: 520px) {
+    .footer-container {
+        width: min(100% - 30px, 1200px);
+    }
+
+    .footer-main,
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-brand img,
+    .footer-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .footer-column h3,
+    .footer-column h4,
+    .footer-heading {
+        margin-bottom: 14px;
+    }
+
+    .footer-links {
+        gap: 10px;
+    }
+
+    .footer-bottom {
+        padding-top: 20px;
+    }
+
+    .footer-legal-links {
+        gap: 12px;
+    }
+}
+
+
+/* =========================================================
+   END OF CSS PART 7 OF 8
+   Continue with Part 8 at the bottom of style.css.
+   ========================================================= *//* =========================================================
+   PART 8 OF 8
+   FINAL RESPONSIVE ADJUSTMENTS & COMPATIBILITY FIXES
+   GH DEVOTIONAL GUIDE — GHOM
+   ========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL LAYOUT PROTECTION
+   ========================================================= */
+
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+button {
+    font-family: inherit;
+}
+
+a {
+    overflow-wrap: anywhere;
+}
+
+section {
+    position: relative;
+}
+
+.container,
+.section-container,
+.header-container,
+.footer-container {
+    width: min(100% - 40px, 1200px);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   2. SECTION HEADING CONSISTENCY
+   ========================================================= */
+
+.section-heading,
+.section-header {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.section-heading h2,
+.section-header h2 {
+    margin-bottom: 15px;
+    color: var(--color-heading, #0f172a);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.section-heading p,
+.section-header p {
+    color: var(--color-text, #475569);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.section-eyebrow,
+.section-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--color-primary, #2563eb);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   3. HEADER AND NAVIGATION FINAL FIXES
+   ========================================================= */
+
+.site-header {
+    z-index: 1000;
+}
+
+.site-header a,
+.main-navigation a,
+.site-navigation a,
+.nav-links a {
+    text-decoration: none;
+}
+
+.main-navigation a:focus-visible,
+.site-navigation a:focus-visible,
+.nav-links a:focus-visible {
+    outline: 2px solid var(--color-primary, #2563eb);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+.mobile-menu-toggle {
+    flex-shrink: 0;
+}
+
+.brand img,
+.site-brand img,
+.logo-container img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+@media (max-width: 760px) {
+    .header-container {
+        width: min(100% - 30px, 1200px);
+    }
+
+    .main-navigation,
+    .site-navigation,
+    .nav-links {
+        max-width: 100%;
+    }
+
+    .header-actions {
+        flex-shrink: 0;
+    }
+}
+
+
+/* =========================================================
+   4. HERO SECTION FINAL FIXES
+   ========================================================= */
+
+.hero-section {
+    overflow: hidden;
+}
+
+.hero-container {
+    min-width: 0;
+}
+
+.hero-content,
+.hero-visual {
+    min-width: 0;
+}
+
+.hero-title {
+    overflow-wrap: anywhere;
+}
+
+.hero-description {
+    max-width: 680px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-buttons a,
+.hero-buttons button {
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero-buttons a,
+    .hero-buttons button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-card,
+    .hero-bible-card {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================================
+   5. DAILY DEVOTIONAL FINAL FIXES
+   ========================================================= */
+
+.devotional-card,
+.devotional-container {
+    min-width: 0;
+}
+
+.devotional-header,
+.devotional-body {
+    overflow-wrap: anywhere;
+}
+
+.scripture-reading,
+.devotional-prayer,
+.daily-declaration {
+    overflow-wrap: anywhere;
+}
+
+.devotional-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.devotional-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.devotional-actions button,
+.devotional-actions a,
+.devotional-navigation button {
+    max-width: 100%;
+}
+
+@media (max-width: 520px) {
+    .devotional-actions {
+        flex-direction: column;
+    }
+
+    .devotional-actions button,
+    .devotional-actions a {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .devotional-navigation button {
+        flex: 1 1 100%;
+    }
+}
+
+
+/* =========================================================
+   6. SPIRITUAL JOURNEY AND REFLECTION FIXES
+   ========================================================= */
+
+.growth-grid,
+.spiritual-growth-grid,
+.journey-dashboard {
+    min-width: 0;
+}
+
+.journey-stat-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.journey-stat-number {
+    font-variant-numeric: tabular-nums;
+}
+
+#savedDevotionalsList {
+    min-width: 0;
+}
+
+#savedEmptyState {
+    padding: 24px;
+    border: 1px dashed var(--color-border, #cbd5e1);
+    border-radius: 14px;
+    color: var(--color-muted, #64748b);
+    text-align: center;
+    line-height: 1.8;
+}
+
+#dailyReflectionForm {
+    min-width: 0;
+}
+
+#dailyReflectionForm button[type="submit"] {
+    max-width: 100%;
+}
+
+#reflectionFormStatus {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+    #dailyReflectionForm button[type="submit"] {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   7. BIBLE STUDY AND READING PLAN FIXES
+   ========================================================= */
+
+.bible-study-grid,
+.study-resources-grid,
+.reading-plan-container {
+    min-width: 0;
+}
+
+.reading-plan-schedule,
+#reading-plan-schedule {
+    width: 100%;
+    min-width: 0;
+}
+
+.reading-day,
+.reading-plan-item {
+    overflow-wrap: anywhere;
+}
+
+.reading-plan-item a,
+.reading-day a {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .reading-plan-container {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .reading-plan-card,
+    .featured-study {
+        padding: 22px;
+    }
+}
+
+
+/* =========================================================
+   8. ABOUT AND MINISTRY PURPOSE FIXES
+   ========================================================= */
+
+#about,
+#ministry-purpose,
+#core-values,
+#ministry-welcome {
+    scroll-margin-top: 90px;
+}
+
+#about img {
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (max-width: 520px) {
+    .about-image,
+    .about-logo-container,
+    .ministry-logo-wrapper {
+        padding: 20px;
+    }
+
+    .purpose-card,
+    .mission-card,
+    .vision-card,
+    .mission-vision-card {
+        padding: 24px 20px;
+    }
+}
+
+
+/* =========================================================
+   9. CONTACT AND TESTIMONY FORM FIXES
+   ========================================================= */
+
+#prayerRequestForm,
+#testimonyForm {
+    min-width: 0;
+}
+
+#prayerRequestForm input,
+#prayerRequestForm textarea,
+#prayerRequestForm select,
+#testimonyForm input,
+#testimonyForm textarea,
+#testimonyForm select {
+    box-sizing: border-box;
+}
+
+#prayerRequestStatus,
+#testimonyStatus {
+    overflow-wrap: anywhere;
+}
+
+#prayerRequestForm button:focus-visible,
+#testimonyForm button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.3);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   10. FAQ ACCESSIBILITY AND COMPATIBILITY
+   ========================================================= */
+
+.faq-toggle {
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.faq-toggle span {
+    min-width: 0;
+}
+
+.faq-answer {
+    overflow-wrap: anywhere;
+}
+
+.faq-answer[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   11. BUTTON CONSISTENCY
+   ========================================================= */
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    scroll-margin-top: 100px;
+}
+
+button:disabled {
+    box-shadow: none;
+    transform: none;
+}
+
+button svg,
+a svg {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   12. MOBILE QUICK NAVIGATION FINAL FIXES
+   ========================================================= */
+
+@media (max-width: 760px) {
+    .mobile-quick-navigation,
+    #mobileQuickNavigation {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 850;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-around;
+        gap: 4px;
+        padding: 9px 8px calc(9px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--color-border, #e2e8f0);
+        background: var(--color-surface, #ffffff);
+        box-shadow: 0 -5px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-quick-navigation a,
+    #mobileQuickNavigation a {
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+        min-height: 48px;
+        padding: 5px 3px;
+        border-radius: 10px;
+        font-size: 0.68rem;
+        font-weight: 750;
+        line-height: 1.25;
+        text-align: center;
+    }
+
+    .mobile-quick-navigation a span,
+    #mobileQuickNavigation a span {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .mobile-quick-navigation a.active,
+    #mobileQuickNavigation a.active {
+        background: rgba(37, 99, 235, 0.08);
+    }
+
+    body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .site-footer,
+    #siteFooter {
+        padding-bottom: 30px;
+    }
+}
+
+
+/* =========================================================
+   13. SMALL PHONE ADJUSTMENTS
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .container,
+    .section-container,
+    .header-container,
+    .footer-container {
+        width: calc(100% - 24px);
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    h1 {
+        overflow-wrap: anywhere;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 10vw, 2.8rem);
+    }
+
+    .devotional-card,
+    .reflection-card,
+    .reading-plan-card {
+        padding: 18px;
+    }
+
+    .mobile-quick-navigation,
+    #mobileQuickNavigation {
+        gap: 2px;
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    .mobile-quick-navigation a,
+    #mobileQuickNavigation a {
+        font-size: 0.62rem;
+    }
+}
+
+
+/* =========================================================
+   14. PRINT STYLES
+   ========================================================= */
+
+@media print {
+    .site-header,
+    .main-navigation,
+    .site-navigation,
+    .header-actions,
+    .mobile-menu-toggle,
+    .mobile-quick-navigation,
+    #mobileQuickNavigation,
+    .back-to-top,
+    #backToTop,
+    .site-footer,
+    #siteFooter,
+    .website-overlay,
+    #websiteOverlay,
+    .theme-toggle,
+    #themeToggle,
+    .devotional-actions,
+    .devotional-navigation,
+    button,
+    form {
+        display: none !important;
+    }
+
+    body {
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt;
+    }
+
+    section {
+        padding: 20px 0 !important;
+        break-inside: avoid;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+        color: #000000 !important;
+    }
+
+    a {
+        color: #000000 !important;
+        text-decoration: underline;
+    }
+
+    .container,
+    .section-container {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+
+/* =========================================================
+   15. FINAL COLOR AND TEXT SAFETY
+   ========================================================= */
+
+::selection {
+    background: rgba(37, 99, 235, 0.2);
+    color: var(--color-heading, #0f172a);
+}
+
+hr {
+    height: 1px;
+    margin: 28px 0;
+    border: 0;
+    background: var(--color-border, #e2e8f0);
+}
+
+blockquote {
+    margin: 22px 0;
+    padding: 18px 22px;
+    border-left: 4px solid var(--color-primary, #2563eb);
+    border-radius: 0 12px 12px 0;
+    background: rgba(37, 99, 235, 0.05);
+    color: var(--color-text, #475569);
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.05rem;
+    line-height: 1.85;
+}
+
+pre,
+code {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+table {
+    max-width: 100%;
+}
+
+@media (prefers-contrast: more) {
+    a,
+    button {
+        text-decoration-thickness: 2px;
+    }
+
+    input,
+    select,
+    textarea {
+        border-width: 2px;
+    }
+}
+
+
+/* =========================================================
+   END OF CSS PART 8 OF 8
+   GH DEVOTIONAL GUIDE — GHOM
+   ========================================================= */
+   
+   /* =========================================================
+   GH DEVOTIONAL GUIDE
+   MOBILE LAYOUT REPAIR
+   Add this section at the VERY BOTTOM of style.css
+   ========================================================= */
+
+
+/* 1. PREVENT HORIZONTAL OVERFLOW */
+
+html {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+
+/* 2. STOP TEXT FROM BREAKING INTO INDIVIDUAL LETTERS */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button,
+span,
+li,
+label {
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.site-title,
+.website-title,
+.brand-name,
+.logo-text,
+header h1,
+header .site-name {
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+}
+
+
+/* 3. REPAIR HEADER AND BRAND LAYOUT */
+
+header,
+.site-header,
+.main-header,
+.header-container,
+.header-content,
+.navbar,
+.navbar-container {
+    max-width: 100%;
+}
+
+.site-header,
+.main-header,
+header {
+    height: auto;
+    min-height: 0;
+}
+
+.header-container,
+.header-content,
+.navbar-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+
+/* 4. REPAIR LOGO AND BRAND NAME */
+
+.logo,
+.site-logo,
+.brand,
+.site-branding,
+.logo-container,
+.brand-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+.logo img,
+.site-logo img,
+.brand img,
+.site-branding img,
+.logo-container img,
+.brand-container img,
+header img {
+    display: block;
+    width: auto;
+    max-width: 64px;
+    height: auto;
+    max-height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo h1,
+.logo h2,
+.site-logo h1,
+.site-branding h1,
+.brand h1,
+.logo-text,
+.site-title {
+    display: block;
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 260px;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(16px, 3vw, 24px);
+    line-height: 1.3;
+    text-align: left;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    writing-mode: horizontal-tb;
+}
+
+
+/* 5. REPAIR MAIN NAVIGATION */
+
+nav,
+.main-navigation,
+.site-navigation,
+.main-nav,
+.nav-links {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.main-navigation,
+.site-navigation,
+.main-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: auto;
+}
+
+.main-navigation ul,
+.site-navigation ul,
+.main-nav ul,
+.nav-links ul,
+nav ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-navigation li,
+.site-navigation li,
+.main-nav li,
+.nav-links li,
+nav li {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.main-navigation a,
+.site-navigation a,
+.main-nav a,
+.nav-links a,
+nav a {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 8px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-decoration: none;
+}
+
+
+/* 6. KEEP THE HERO SECTION INSIDE THE SCREEN */
+
+.hero,
+.hero-section,
+.hero-content,
+.hero-container,
+.hero-inner,
+.welcome-section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.hero-content,
+.hero-container,
+.hero-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero h1,
+.hero-section h1,
+.hero-content h1 {
+    max-width: 100%;
+    font-size: clamp(26px, 7vw, 48px);
+    line-height: 1.2;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+
+/* 7. REPAIR MAIN CONTENT AND SECTIONS */
+
+main,
+section,
+article,
+.container,
+.content-container,
+.section-container {
+    min-width: 0;
+    max-width: 100%;
+}
+
+main {
+    width: 100%;
+}
+
+section {
+    scroll-margin-top: 24px;
+}
+
+.container,
+.content-container,
+.section-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* 8. REPAIR CARDS AND GRIDS */
+
+.cards-grid,
+.devotional-grid,
+.study-resources-grid,
+.study-resources,
+.stats-grid,
+.features-grid,
+.resources-grid,
+.saved-devotionals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.card,
+.devotional-card,
+.study-resource-card,
+.saved-devotional-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+
+/* 9. REPAIR BUTTONS AND FORMS */
+
+button,
+input,
+textarea,
+select {
+    max-width: 100%;
+    font: inherit;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    min-width: 0;
+}
+
+button {
+    cursor: pointer;
+}
+
+form {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+textarea {
+    resize: vertical;
+}
+
+
+/* 10. PREVENT TABLES AND LONG TEXT FROM OVERFLOWING */
+
+table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+pre,
+code {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+blockquote {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+
+/* 11. MOBILE SCREEN REPAIR */
+
+@media screen and (max-width: 768px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    header,
+    .site-header,
+    .main-header {
+        width: 100%;
+        padding: 12px 0;
+    }
+
+    .header-container,
+    .header-content,
+    .navbar-container {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .logo,
+    .site-logo,
+    .brand,
+    .site-branding,
+    .logo-container,
+    .brand-container {
+        flex: 1 1 180px;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .logo img,
+    .site-logo img,
+    .brand img,
+    .site-branding img,
+    .logo-container img,
+    .brand-container img,
+    header img {
+        max-width: 48px;
+        max-height: 48px;
+    }
+
+    .logo h1,
+    .logo h2,
+    .site-logo h1,
+    .site-branding h1,
+    .brand h1,
+    .logo-text,
+    .site-title {
+        max-width: 220px;
+        font-size: 17px;
+        line-height: 1.3;
+        writing-mode: horizontal-tb;
+    }
+
+    /* Keep the desktop navigation from squeezing the header. */
+
+    .main-navigation,
+    .site-navigation,
+    .main-nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .main-navigation ul,
+    .site-navigation ul,
+    .main-nav ul,
+    .nav-links ul,
+    nav ul {
+        gap: 6px;
+    }
+
+    .main-navigation a,
+    .site-navigation a,
+    .main-nav a,
+    .nav-links a,
+    nav a {
+        padding: 8px 6px;
+        font-size: 14px;
+    }
+
+    .hero-content,
+    .hero-container,
+    .hero-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .hero h1,
+    .hero-section h1,
+    .hero-content h1 {
+        font-size: clamp(27px, 8vw, 38px);
+    }
+
+    .cards-grid,
+    .devotional-grid,
+    .study-resources-grid,
+    .study-resources,
+    .stats-grid,
+    .features-grid,
+    .resources-grid,
+    .saved-devotionals-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .container,
+    .content-container,
+    .section-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .button,
+    .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .footer-container,
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+
+
+/* 12. VERY SMALL PHONE SCREENS */
+
+@media screen and (max-width: 380px) {
+
+    .header-container,
+    .header-content,
+    .navbar-container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .logo h1,
+    .site-title,
+    .logo-text {
+        font-size: 15px;
+    }
+
+    .logo img,
+    .site-logo img,
+    .brand img,
+    header img {
+        max-width: 40px;
+        max-height: 40px;
+    }
+
+    .container,
+    .content-container,
+    .section-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+
+/* 13. REPAIR MOBILE MENU OVERLAY */
+
+#websiteOverlay {
+    z-index: 999;
+}
+
+.mobile-menu-toggle,
+.mobile-menu-button,
+#mobileMenuToggle,
+#mobile-menu-toggle {
+    position: relative;
+    z-index: 1002;
+}
+
+.mobile-navigation,
+.mobile-nav,
+.mobile-menu {
+    max-width: 100%;
+}
+
+
+/* 14. FIX BACK-TO-TOP POSITION */
+
+#backToTop {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 1000;
+    max-width: calc(100vw - 32px);
+}
+
+
+/* 15. KEEP THE MOBILE QUICK NAVIGATION VISIBLE */
+
+#mobileQuickNavigation {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   END MOBILE LAYOUT REPAIR
+   ========================================================= */
+   
+   /* =========================================
+   CURRENT DEVOTIONAL DATE
+========================================= */
+
+.current-devotional-date-wrapper {
+    width: 100%;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.current-devotional-date {
+    display: inline-block;
+    margin: 0;
+    padding: 10px 18px;
+    color: #9a7424;
+    background: #fff8e8;
+    border: 1px solid #e6d5a5;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+@media screen and (max-width: 600px) {
+    .current-devotional-date-wrapper {
+        margin-bottom: 18px;
+    }
+
+    .current-devotional-date {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+}
+
+/* =========================================
+   GH DEVOTIONAL GUIDE LOADING SCREEN
+========================================= */
+
+.gh-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity 0.45s ease,
+        visibility 0.45s ease;
+}
+
+.gh-loader.gh-loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gh-loader-content {
+    width: 90%;
+    max-width: 360px;
+    padding: 30px 20px;
+    text-align: center;
+    animation: ghLoaderAppear 0.6s ease-out;
+}
+
+.gh-loader-logo {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+}
+
+.gh-loader-content h2 {
+    margin: 0 0 8px;
+    color: #0b2e59;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.gh-loader-content p {
+    margin: 0 0 30px;
+    color: #b88924;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.gh-loading-track {
+    width: 100%;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e8edf4;
+}
+
+.gh-loading-progress {
+    width: 35%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #0b2e59,
+        #1c5a9e,
+        #d9a52e
+    );
+    animation: ghLoadingMove 1.2s ease-in-out infinite;
+}
+
+.gh-loader-message {
+    display: block;
+    margin-top: 18px;
+    color: #68778a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@keyframes ghLoadingMove {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(310%);
+    }
+}
+
+@keyframes ghLoaderAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gh-loader-content,
+    .gh-loading-progress {
+        animation: none;
+    }
+
+    .gh-loader {
+        transition: none;
+    }
+}
+
+/* =========================================
+   GHOM DEVOTIONAL ARCHIVE
+   Archive Page Styling
+========================================= */
+
+.archive-page {
+    min-height: 100vh;
+    background: #f6f8fc;
+    color: #243247;
+    font-family: inherit;
+}
+
+.archive-page *,
+.archive-page *::before,
+.archive-page *::after {
+    box-sizing: border-box;
+}
+
+.archive-page [hidden] {
+    display: none !important;
+}
+
+.archive-page a {
+    text-decoration: none;
+}
+
+.archive-page button,
+.archive-page input {
+    font: inherit;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.archive-header {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf4;
+    box-shadow: 0 3px 15px rgba(11, 46, 89, 0.04);
+}
+
+.archive-header-inner {
+    width: min(1180px, 92%);
+    min-height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.archive-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    color: #0b2e59;
+}
+
+.archive-logo {
+    display: block;
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.archive-brand span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.archive-brand strong {
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.archive-brand small {
+    color: #788598;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.archive-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.archive-navigation a {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.archive-navigation a:hover {
+    color: #b88924;
+}
+
+.archive-navigation .archive-nav-button {
+    padding: 11px 17px;
+    color: #ffffff;
+    background: #0b2e59;
+    border-radius: 8px;
+}
+
+.archive-navigation .archive-nav-button:hover {
+    color: #ffffff;
+    background: #164579;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.archive-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 20px 80px;
+    background: linear-gradient(
+        135deg,
+        #082449 0%,
+        #0b376a 65%,
+        #164579 100%
+    );
+    text-align: center;
+}
+
+.archive-hero::before,
+.archive-hero::after {
+    position: absolute;
+    content: "";
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.archive-hero::before {
+    top: -130px;
+    left: -70px;
+}
+
+.archive-hero::after {
+    right: -80px;
+    bottom: -150px;
+    width: 320px;
+    height: 320px;
+}
+
+.archive-hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+
+.archive-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #dcb64f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.archive-hero h1 {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 800;
+    letter-spacing: -1.4px;
+    line-height: 1.15;
+}
+
+.archive-hero h1 span {
+    color: #e2bb54;
+}
+
+.archive-hero p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #dbe6f4;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   SEARCH AND DATE TOOLS
+========================================= */
+
+.archive-tools {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    gap: 25px;
+    width: min(1050px, 92%);
+    margin: -28px auto 55px;
+    padding: 27px;
+    background: #ffffff;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(11, 46, 89, 0.08);
+}
+
+.archive-search-wrapper,
+.archive-date-filter {
+    min-width: 0;
+}
+
+.archive-search-wrapper label,
+.archive-date-filter label {
+    display: block;
+    margin-bottom: 11px;
+    color: #193654;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.archive-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 49px;
+    padding: 0 13px;
+    background: #f8fafd;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.archive-search-box:focus-within {
+    border-color: #b88924;
+    box-shadow: 0 0 0 3px rgba(184, 137, 36, 0.12);
+}
+
+.archive-search-box > span {
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.archive-search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    color: #243247;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-size: 13px;
+}
+
+.archive-search-box input::placeholder {
+    color: #98a3b3;
+}
+
+.archive-search-box button {
+    flex-shrink: 0;
+    padding: 7px 9px;
+    color: #0b2e59;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.archive-search-box button:hover {
+    background: #edf3fb;
+}
+
+.archive-date-controls {
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+}
+
+.archive-date-controls input {
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    padding: 10px;
+    color: #334155;
+    background: #f8fafd;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+}
+
+.archive-date-controls input:focus {
+    border-color: #b88924;
+    box-shadow: 0 0 0 3px rgba(184, 137, 36, 0.12);
+}
+
+.archive-date-controls button {
+    flex-shrink: 0;
+    padding: 0 14px;
+    color: #ffffff;
+    background: #b88924;
+    border: 1px solid #b88924;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    transition: background 0.2s ease;
+}
+
+.archive-date-controls button:hover {
+    background: #98701a;
+}
+
+/* =========================================
+   ARCHIVE CONTENT
+========================================= */
+
+.archive-content {
+    width: min(1050px, 92%);
+    margin: 0 auto;
+    padding-bottom: 75px;
+    scroll-margin-top: 25px;
+}
+
+.archive-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.archive-section-heading .archive-eyebrow {
+    margin-bottom: 8px;
+    color: #b88924;
+}
+
+.archive-section-heading h2 {
+    margin: 0;
+    color: #0b2e59;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.archive-today-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 15px;
+    color: #0b2e59;
+    background: #ffffff;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.archive-today-link:hover {
+    color: #b88924;
+    border-color: #b88924;
+}
+
+.archive-results-count {
+    margin: 0 0 22px;
+    color: #788598;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   DEVOTIONAL CARDS
+========================================= */
+
+.archive-devotional-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.archive-devotional-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e7edf5;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(11, 46, 89, 0.035);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.archive-devotional-card:hover {
+    transform: translateY(-4px);
+    border-color: #e3cf9c;
+    box-shadow: 0 12px 28px rgba(11, 46, 89, 0.09);
+}
+
+.archive-card-date {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #a8791d;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.archive-devotional-card h3 {
+    margin: 0 0 12px;
+    color: #0b2e59;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.archive-card-passage {
+    margin: 0 0 13px;
+    color: #53657a;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.archive-card-summary {
+    margin: 0 0 22px;
+    color: #65748a;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.archive-read-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 12px 18px;
+    color: #ffffff;
+    background: #0b2e59;
+    border: 1px solid #0b2e59;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.archive-read-button:hover {
+    background: #164579;
+    border-color: #164579;
+}
+
+/* =========================================
+   FULL DEVOTIONAL READER
+========================================= */
+
+.archive-reader {
+    padding: clamp(22px, 5vw, 45px);
+    background: #ffffff;
+    border: 1px solid #e7edf5;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(11, 46, 89, 0.06);
+    scroll-margin-top: 20px;
+}
+
+.archive-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    padding: 10px 14px;
+    color: #0b2e59;
+    background: #f0f5fb;
+    border: 1px solid #e1e9f3;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.archive-back-button:hover {
+    background: #e4edf8;
+}
+
+.archive-reader-header {
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e9edf3;
+}
+
+.archive-reader-date {
+    display: block;
+    margin-bottom: 13px;
+    color: #b88924;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.archive-reader-header h2 {
+    margin: 0 0 14px;
+    color: #0b2e59;
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.archive-reader-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.archive-reader-section {
+    margin-top: 28px;
+}
+
+.archive-reader-section h3 {
+    margin: 0 0 12px;
+    color: #0b2e59;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.archive-reader-section p,
+.archive-reader-section li {
+    color: #526277;
+    font-size: 15px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.archive-reader-section p {
+    margin: 0;
+    white-space: pre-line;
+}
+
+.archive-reader-section ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.archive-reader-section li + li {
+    margin-top: 8px;
+}
+
+.memory-verse-section {
+    padding: 24px;
+    background: #fff9eb;
+    border-left: 4px solid #c99a2e;
+    border-radius: 0 9px 9px 0;
+}
+
+.memory-verse-section h3 {
+    color: #8a6417;
+}
+
+.memory-verse-section blockquote {
+    margin: 0;
+    color: #5f4a21;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 2;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.archive-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.archive-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    color: #0b2e59;
+    background: #edf3fb;
+    border: 1px solid #dce7f5;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.archive-reader-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #e9edf3;
+}
+
+.archive-reader-navigation button {
+    min-height: 45px;
+    padding: 11px 16px;
+    color: #0b2e59;
+    background: #ffffff;
+    border: 1px solid #cbd7e6;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    transition: all 0.2s ease;
+}
+
+.archive-reader-navigation button:not(:disabled):hover {
+    color: #ffffff;
+    background: #0b2e59;
+    border-color: #0b2e59;
+}
+
+.archive-reader-navigation button:disabled {
+    color: #9aa6b6;
+    background: #f1f3f6;
+    border-color: #e2e6ec;
+    cursor: not-allowed;
+}
+
+.archive-navigation-message {
+    margin: 14px 0 0;
+    color: #788598;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.archive-empty-state {
+    padding: 45px 22px;
+    background: #ffffff;
+    border: 1px dashed #cbd7e6;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.archive-empty-state > span {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 36px;
+}
+
+.archive-empty-state h3 {
+    margin: 0 0 12px;
+    color: #0b2e59;
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.archive-empty-state p {
+    max-width: 500px;
+    margin: 0 auto 22px;
+    color: #69788d;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.archive-empty-state button {
+    padding: 12px 18px;
+    color: #ffffff;
+    background: #0b2e59;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.archive-empty-state button:hover {
+    background: #164579;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.archive-footer {
+    padding: 35px 20px;
+    background: #082449;
+    text-align: center;
+}
+
+.archive-footer p {
+    margin: 0 0 10px;
+    color: #d5e0ef;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.archive-footer a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #e2bb54;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.archive-footer a:hover {
+    color: #ffffff;
+}
+
+/* =========================================
+   ACCESSIBILITY AND FOCUS
+========================================= */
+
+.archive-page button:focus-visible,
+.archive-page a:focus-visible,
+.archive-page input:focus-visible {
+    outline: 3px solid #d7ad45;
+    outline-offset: 3px;
+}
+
+.archive-page button:disabled {
+    opacity: 0.8;
+}
+
+/* =========================================
+   TABLET LAYOUT
+========================================= */
+
+@media screen and (max-width: 850px) {
+    .archive-header-inner {
+        min-height: 78px;
+    }
+
+    .archive-tools {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-bottom: 42px;
+    }
+
+    .archive-devotional-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .archive-devotional-card {
+        padding: 20px;
+    }
+
+    .archive-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media screen and (max-width: 600px) {
+    .archive-header-inner {
+        width: 92%;
+        min-height: auto;
+        padding: 13px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .archive-brand {
+        gap: 10px;
+    }
+
+    .archive-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .archive-brand strong {
+        font-size: 15px;
+    }
+
+    .archive-brand small {
+        font-size: 10px;
+    }
+
+    .archive-navigation {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 16px;
+    }
+
+    .archive-navigation a {
+        font-size: 12px;
+    }
+
+    .archive-navigation .archive-nav-button {
+        padding: 9px 12px;
+    }
+
+    .archive-hero {
+        padding: 55px 18px 62px;
+    }
+
+    .archive-hero h1 {
+        font-size: 35px;
+        letter-spacing: -0.8px;
+    }
+
+    .archive-hero p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .archive-tools {
+        width: 92%;
+        gap: 20px;
+        margin-top: -20px;
+        margin-bottom: 38px;
+        padding: 19px;
+        border-radius: 11px;
+    }
+
+    .archive-search-box input {
+        font-size: 12px;
+    }
+
+    .archive-date-controls {
+        gap: 7px;
+    }
+
+    .archive-date-controls button {
+        padding: 0 11px;
+    }
+
+    .archive-content {
+        width: 92%;
+        padding-bottom: 50px;
+    }
+
+    .archive-section-heading h2 {
+        font-size: 25px;
+    }
+
+    .archive-today-link {
+        font-size: 11px;
+    }
+
+    .archive-devotional-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .archive-devotional-card {
+        padding: 22px;
+    }
+
+    .archive-devotional-card h3 {
+        font-size: 20px;
+    }
+
+    .archive-card-summary {
+        font-size: 13px;
+    }
+
+    .archive-reader {
+        padding: 22px 18px;
+        border-radius: 10px;
+    }
+
+    .archive-back-button {
+        margin-bottom: 25px;
+    }
+
+    .archive-reader-header h2 {
+        font-size: 29px;
+    }
+
+    .archive-reader-section {
+        margin-top: 24px;
+    }
+
+    .archive-reader-section h3 {
+        font-size: 17px;
+    }
+
+    .archive-reader-section p,
+    .archive-reader-section li {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .memory-verse-section {
+        padding: 19px 16px;
+    }
+
+    .memory-verse-section blockquote {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .archive-reader-navigation {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 30px;
+    }
+
+    .archive-reader-navigation button {
+        width: 100%;
+    }
+
+    .archive-footer {
+        padding: 30px 18px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .archive-page *,
+    .archive-page *::before,
+    .archive-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   HOMEPAGE DEVOTIONAL ARCHIVE LINK
+========================================= */
+
+.devotional-archive-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    max-width: 100%;
+    margin: 20px 0 0;
+    padding: 13px 20px;
+    color: #ffffff;
+    background: #0b2e59;
+    border: 1px solid #0b2e59;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.devotional-archive-link:hover {
+    color: #ffffff;
+    background: #164579;
+    transform: translateY(-2px);
+}
+
+.devotional-archive-link:focus-visible {
+    outline: 3px solid #d7ad45;
+    outline-offset: 3px;
+}
+
+@media screen and (max-width: 600px) {
+    .devotional-archive-link {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================================
+   GH DEVOTIONAL GUIDE � COMPATIBILITY ADDITIONS
+   -----------------------------------------
+   Added alongside the updated script.js so the homepage
+   can display devotional lessons, closing thought, author,
+   and the "today's devotional not added yet" fallback
+   message in the site's existing visual style.
+   ========================================================= */
+
+/* ---- Lessons to Remember (rendered by script.js) ---- */
+.devotional-lessons {
+    margin: 22px 0;
+    padding: 22px 26px;
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+}
+
+.devotional-lessons .content-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.devotional-lessons .content-heading h3 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.lessons-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.lessons-list li {
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 12px;
+    color: var(--text);
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+.lessons-list li:last-child {
+    margin-bottom: 0;
+}
+
+.lessons-list li::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    color: var(--success);
+    background: var(--success-light);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+/* ---- Closing thought & author ---- */
+.devotional-footer-meta {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+}
+
+.devotional-footer-meta:empty,
+.devotional-footer-meta p:empty {
+    display: none;
+}
+
+.devotional-closing-thought {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 1.02rem;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.devotional-closing-thought::before {
+    content: "\201C";
+    color: var(--secondary-dark);
+    margin-right: 2px;
+}
+
+.devotional-closing-thought::after {
+    content: "\201D";
+    color: var(--secondary-dark);
+    margin-left: 2px;
+}
+
+.devotional-author {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.devotional-author::before {
+    content: "\2014  ";
+    color: var(--secondary-dark);
+}
+
+/* ---- Missing-devotional fallback ---- */
+.missing-devotional-message {
+    margin: 24px 0;
+    padding: 22px 24px;
+    color: #92400e;
+    background: #fff8e8;
+    border: 1px solid #e6d5a5;
+    border-left: 4px solid var(--secondary-dark);
+    border-radius: var(--radius-md);
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+.missing-devotional-message[hidden] {
+    display: none !important;
+}
+
+/* ---- Small-screen adjustments ---- */
+@media (max-width: 600px) {
+    .devotional-lessons {
+        padding: 18px 20px;
+    }
+
+    .lessons-list li {
+        padding-left: 28px;
+        font-size: 0.95rem;
+    }
+
+    .devotional-closing-thought {
+        font-size: 0.98rem;
+    }
+}

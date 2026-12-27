@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#073763">
+
+    <title>Register | GH Devotional Guide</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #073763, #0b5790);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+        }
+
+        .registration-container {
+            width: 100%;
+            max-width: 520px;
+            background: #fff;
+            border-radius: 15px;
+            padding: 35px 28px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .header .logo {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            color: #073763;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 4px;
+            background: #e9ae19;
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #263746;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5dce3;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #0b5790;
+            box-shadow: 0 0 0 3px rgba(11,87,144,0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #073763;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: #e9ae19;
+            color: #073763;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 12px;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .footer strong {
+            color: #073763;
+        }
+
+        .required-note {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 18px;
+        }
+
+        @media(max-width: 480px) {
+            .registration-container {
+                padding: 28px 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="registration-container">
+
+    <div class="header">
+
+        <img
+            src="assets/logo.png"
+            alt="GHOM Logo"
+            class="logo"
+            onerror="this.style.display='none'"
+        >
+
+        <h1>GH DEVOTIONAL GUIDE</h1>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Register today and become part of a growing
+            community committed to daily Scripture,
+            spiritual growth, and transformation.
+        </p>
+
+    </div>
+
+    <p class="required-note">Fields marked with * are required.</p>
+
+    <form
+        action="https://formsubmit.co/victorsdevelopers@gmail.com"
+        method="POST"
+        accept-charset="UTF-8"
+    >
+
+        <!-- Full Name -->
+        <div class="form-group">
+            <label for="fullName">Full Name *</label>
+
+            <input
+                type="text"
+                id="fullName"
+                name="Full Name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+            >
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+
+            <input
+                type="email"
+                id="email"
+                name="Email Address"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+            >
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+            <label for="phone">Phone Number *</label>
+
+            <input
+                type="tel"
+                id="phone"
+                name="Phone Number"
+                placeholder="e.g. 08012345678"
+                autocomplete="tel"
+                required
+            >
+        </div>
+
+        <!-- Country -->
+        <div class="form-group">
+            <label for="country">Country *</label>
+
+            <input
+                type="text"
+                id="country"
+                name="Country"
+                placeholder="Enter your country"
+                autocomplete="country-name"
+                required
+            >
+        </div>
+
+        <!-- Church -->
+        <div class="form-group">
+            <label for="church">Church / Ministry (Optional)</label>
+
+            <input
+                type="text"
+                id="church"
+                name="Church or Ministry"
+                placeholder="Enter your church or ministry"
+            >
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group">
+            <label for="gender">Gender *</label>
+
+            <select id="gender" name="Gender" required>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Prefer not to say">
+                    Prefer not to say
+                </option>
+            </select>
+        </div>
+
+        <!-- Reason for Registration -->
+        <div class="form-group">
+            <label for="reason">
+                Why would you like to join? (Optional)
+            </label>
+
+            <textarea
+                id="reason"
+                name="Reason for Registration"
+                placeholder="Tell us briefly..."
+            ></textarea>
+        </div>
+
+        <!-- FormSubmit Configuration -->
+
+        <input
+            type="hidden"
+            name="_subject"
+            value="New GH Devotional Guide Registration"
+        >
+
+        <input
+            type="hidden"
+            name="_template"
+            value="table"
+        >
+
+        <!--
+          Replace this URL with your actual website URL.
+          Example:
+          https://yourwebsite.com/success.html
+        -->
+        <input
+            type="hidden"
+            name="_next"
+            value="success.html"
+        >
+
+        <!-- Spam Protection -->
+        <input
+            type="text"
+            name="_honey"
+            style="display:none"
+            tabindex="-1"
+            autocomplete="off"
+        >
+
+        <!-- Submit -->
+        <button type="submit" class="submit-btn">
+            COMPLETE REGISTRATION
+        </button>
+
+    </form>
+
+    <div class="footer">
+        <strong>GLOBAL HUB OVERCOMERS MINISTRIES</strong>
+
+        <p>
+            Daily Scripture. Inspired Thoughts.
+            Transformed Lives.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

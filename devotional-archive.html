@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Explore daily devotionals, Bible readings, reflections, and prayers from Global Hub Overcomers Ministries."
+    >
+
+    <meta name="theme-color" content="#0b2e59">
+
+    <title>Devotional Archive | GHOM</title>
+
+    <!-- Website Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load the devotional library before the archive script -->
+    <script src="devotionals.js" defer></script>
+    <script src="archive.js" defer></script>
+</head>
+
+<body class="archive-page">
+
+    <!-- =====================================
+         ARCHIVE HEADER
+    ====================================== -->
+
+    <header class="archive-header">
+
+        <div class="archive-header-inner">
+
+            <a href="index.html" class="archive-brand">
+
+                <img
+                    src="logo.jpg"
+                    alt="Global Hub Overcomers Ministries logo"
+                    class="archive-logo"
+                >
+
+                <span>
+                    <strong>GH Devotional Guide</strong>
+                    <small>Global Hub Overcomers Ministries</small>
+                </span>
+
+            </a>
+
+            <nav
+                class="archive-navigation"
+                aria-label="Main navigation"
+            >
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a
+                    href="index.html#daily-devotional"
+                    class="archive-nav-button"
+                >
+                    Today's Devotional
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         ARCHIVE MAIN CONTENT
+    ====================================== -->
+
+    <main>
+
+        <!-- ARCHIVE HERO -->
+
+        <section class="archive-hero">
+
+            <div class="archive-hero-content">
+
+                <span class="archive-eyebrow">
+                    YOUR SPIRITUAL LIBRARY
+                </span>
+
+                <h1>
+                    Devotional <span>Archive</span>
+                </h1>
+
+                <p>
+                    Revisit God's Word, reflect on His promises,
+                    and discover spiritual encouragement from
+                    previous days.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SEARCH AND DATE FILTERS
+        ====================================== -->
+
+        <section
+            class="archive-tools"
+            aria-label="Search and filter devotionals"
+        >
+
+            <!-- SEARCH -->
+
+            <div class="archive-search-wrapper">
+
+                <label for="archiveSearch">
+                    Search devotionals
+                </label>
+
+                <div class="archive-search-box">
+
+                    <span aria-hidden="true">🔎</span>
+
+                    <input
+                        type="search"
+                        id="archiveSearch"
+                        placeholder="Search title, Bible passage, or topic..."
+                        autocomplete="off"
+                        aria-controls="archiveDevotionalList"
+                    >
+
+                    <button
+                        type="button"
+                        id="clearArchiveSearch"
+                        aria-label="Clear devotional search"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- DATE SEARCH -->
+
+            <div class="archive-date-filter">
+
+                <label for="archiveDate">
+                    Find devotionals by date
+                </label>
+
+                <div class="archive-date-controls">
+
+                    <input
+                        type="date"
+                        id="archiveDate"
+                        aria-label="Choose a devotional date"
+                    >
+
+                    <button
+                        type="button"
+                        id="findArchiveDate"
+                    >
+                        Find Date
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             DEVOTIONAL ARCHIVE
+        ====================================== -->
+
+        <section
+            class="archive-content"
+            aria-labelledby="archiveResultsHeading"
+        >
+
+            <div class="archive-section-heading">
+
+                <div>
+
+                    <span class="archive-eyebrow">
+                        GROW DAILY IN THE WORD
+                    </span>
+
+                    <h2 id="archiveResultsHeading">
+                        Available Devotionals
+                    </h2>
+
+                </div>
+
+                <a
+                    href="index.html#daily-devotional"
+                    class="archive-today-link"
+                >
+                    Return to Today's Devotional
+                </a>
+
+            </div>
+
+
+            <!-- RESULTS STATUS -->
+
+            <p
+                id="archiveResultsCount"
+                class="archive-results-count"
+                aria-live="polite"
+                role="status"
+            >
+                Loading devotionals...
+            </p>
+
+
+            <!--
+                JavaScript inserts devotional cards here.
+            -->
+
+            <div
+                id="archiveDevotionalList"
+                class="archive-devotional-list"
+            ></div>
+
+
+            <!-- =================================
+                 FULL DEVOTIONAL READER
+            ================================== -->
+
+            <article
+                id="archiveReader"
+                class="archive-reader"
+                aria-labelledby="readerTitle"
+                hidden
+            >
+
+                <button
+                    type="button"
+                    id="backToArchive"
+                    class="archive-back-button"
+                >
+                    &larr; Back to Archive
+                </button>
+
+
+                <!-- READER HEADER -->
+
+                <header class="archive-reader-header">
+
+                    <span
+                        id="readerDate"
+                        class="archive-reader-date"
+                    ></span>
+
+                    <h2 id="readerTitle"></h2>
+
+                    <p id="readerBibleReading"></p>
+
+                </header>
+
+
+                <!-- MEMORY VERSE -->
+
+                <section
+                    class="archive-reader-section memory-verse-section"
+                    aria-labelledby="readerMemoryVerseHeading"
+                >
+
+                    <h3 id="readerMemoryVerseHeading">
+                        Memory Verse
+                    </h3>
+
+                    <blockquote id="readerMemoryVerse"></blockquote>
+
+                </section>
+
+
+                <!-- KEY MESSAGE -->
+
+                <section
+                    id="readerKeyMessageSection"
+                    class="archive-reader-section"
+                >
+
+                    <h3>Today's Key Message</h3>
+
+                    <p id="readerKeyMessage"></p>
+
+                </section>
+
+
+                <!-- INTRODUCTION -->
+
+                <section
+                    id="readerIntroductionSection"
+                    class="archive-reader-section"
+                >
+
+                    <h3>Introduction</h3>
+
+                    <p id="readerIntroduction"></p>
+
+                </section>
+
+
+                <!-- SCRIPTURE -->
+
+                <section
+                    id="readerScriptureSection"
+                    class="archive-reader-section"
+                >
+
+                    <h3>Bible Reading</h3>
+
+                    <p id="readerScripture"></p>
+
+                </section>
+
+
+                <!-- REFLECTION -->
+
+                <section
+                    id="readerReflectionSection"
+                    class="archive-reader-section"
+                >
+
+                    <h3>Devotional Reflection</h3>
+
+                    <p id="readerReflection"></p>
+
+                </section>
+
+
+                <!-- LESSONS -->
+
+                <section
+                    id="readerLessonsSection"
+                    class="archive-reader-section"
+                >
+
+                    <h3>Lessons to Remember</h3>
+
+                    <ul id="readerLessons"></ul>
+
+                </section>
+
+
+                <!-- PRAYER -->
+
+                <section
+                    id="readerPrayerSection"
+                    class="archive-reader-section"
+                >
+
+                    <h3>Prayer</h3>
+
+                    <p id="readerPrayer"></p>
+
+                </section>
+
+
+                <!-- TOPICS -->
+
+                <section
+                    id="readerTagsSection"
+                    class="archive-reader-section"
+                >
+
+                    <h3>Topics</h3>
+
+                    <div
+                        id="readerTags"
+                        class="archive-tags"
+                    ></div>
+
+                </section>
+
+
+                <!-- ADDITIONAL DEVOTIONAL DETAILS -->
+
+                <section
+                    id="readerAdditionalSection"
+                    class="archive-reader-section"
+                    hidden
+                >
+
+                    <div id="readerReflectionQuestionSection" hidden>
+
+                        <h3>Reflection Question</h3>
+
+                        <p id="readerReflectionQuestion"></p>
+
+                    </div>
+
+                    <div id="readerApplicationSection" hidden>
+
+                        <h3>Practical Application</h3>
+
+                        <p id="readerApplication"></p>
+
+                    </div>
+
+                    <div id="readerDeclarationSection" hidden>
+
+                        <h3>Declaration</h3>
+
+                        <p id="readerDeclaration"></p>
+
+                    </div>
+
+                    <div id="readerClosingThoughtSection" hidden>
+
+                        <h3>Closing Thought</h3>
+
+                        <p id="readerClosingThought"></p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PREVIOUS / NEXT -->
+
+                <nav
+                    class="archive-reader-navigation"
+                    aria-label="Navigate between devotionals"
+                >
+
+                    <button
+                        type="button"
+                        id="previousDevotional"
+                    >
+                        &larr; Previous Day
+                    </button>
+
+                    <button
+                        type="button"
+                        id="nextDevotional"
+                    >
+                        Next Day &rarr;
+                    </button>
+
+                </nav>
+
+                <p
+                    id="readerNavigationMessage"
+                    class="archive-navigation-message"
+                    aria-live="polite"
+                ></p>
+
+            </article>
+
+
+            <!-- =================================
+                 EMPTY STATE
+            ================================== -->
+
+            <div
+                id="archiveEmptyState"
+                class="archive-empty-state"
+                hidden
+            >
+
+                <span aria-hidden="true">📖</span>
+
+                <h3 id="archiveEmptyHeading">
+                    No Devotionals Found
+                </h3>
+
+                <p id="archiveEmptyMessage">
+                    We couldn't find a published devotional
+                    matching your search. Try another keyword
+                    or choose a different date.
+                </p>
+
+                <button
+                    type="button"
+                    id="resetArchive"
+                >
+                    View All Devotionals
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         ARCHIVE FOOTER
+    ====================================== -->
+
+    <footer class="archive-footer">
+
+        <p>
+            &copy;
+            <span id="archiveCopyrightYear"></span>
+            Global Hub Overcomers Ministries.
+            All rights reserved.
+        </p>
+
+        <p>
+            Growing in God's Word. Living His Purpose.
+        </p>
+
+        <a href="index.html">
+            Return to Home
+        </a>
+
+    </footer>
+
+</body>
+
+</html>

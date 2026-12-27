@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#073763">
+
+    <title>Registration Successful | GH Devotional Guide</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #073763, #0b5790);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-container {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 40px 28px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            animation: appear 0.6s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            margin-bottom: 18px;
+        }
+
+        .success-icon {
+            width: 78px;
+            height: 78px;
+            background: #e5f8ec;
+            color: #159447;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 43px;
+            font-weight: bold;
+            margin: 0 auto 22px;
+        }
+
+        h1 {
+            color: #073763;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 4px;
+            background: #e9ae19;
+            border-radius: 5px;
+            margin: 15px auto 20px;
+        }
+
+        .message {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #073763;
+            font-weight: bold;
+        }
+
+        .countdown-box {
+            background: #f0f5fa;
+            border-radius: 10px;
+            padding: 17px;
+            margin-top: 25px;
+        }
+
+        #countdown {
+            color: #073763;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #eeeeee;
+            color: #777;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer strong {
+            color: #073763;
+        }
+
+        @media(max-width: 480px) {
+            .success-container {
+                padding: 32px 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="success-container">
+
+        <img
+            src="assets/logo.png"
+            alt="GHOM Logo"
+            class="logo"
+            onerror="this.style.display='none'"
+        >
+
+        <div class="success-icon">✓</div>
+
+        <h1>Registration Successful!</h1>
+
+        <div class="gold-line"></div>
+
+        <p class="message">
+            Thank you for registering for the
+            <span class="highlight">GH Devotional Guide.</span>
+
+            <br><br>
+
+            Your registration has been successfully submitted.
+            We are delighted to welcome you into this growing
+            community of believers committed to daily Scripture,
+            spiritual growth, and transformation.
+
+            <br><br>
+
+            Get ready for an inspiring journey into God's Word!
+        </p>
+
+        <div class="countdown-box">
+            <p id="countdown">
+                Redirecting to homepage in 5 seconds...
+            </p>
+        </div>
+
+        <div class="footer">
+            <strong>GLOBAL HUB OVERCOMERS MINISTRIES</strong>
+            <p>Daily Scripture. Inspired Thoughts. Transformed Lives.</p>
+        </div>
+
+    </main>
+
+    <script src="success.js"></script>
+
+</body>
+</html>
